@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R&amp;D Higround</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #E2E4DE;
+  --paper: #FFFFFF;
+  --sunk: #F1F2EE;
+  --ink: #1B2420;
+  --muted: #5B655F;
+  --line: #D3D7D0;
+  --accent: #2D43C4;
+  --accent-soft: #E5E8FA;
+  --accent-ink: #FFFFFF;
+  --food: #A85D0E;
+  --food-soft: #F7EADB;
+  --drink: #12716B;
+  --drink-soft: #DCEFEC;
+  --other: #6253AE;
+  --other-soft: #ECE9F7;
+  --late: #B3301A;
+  --late-soft: #FBE7E2;
+  --ok: #287446;
+  --ok-soft: #E0F0E6;
+  --clip: #343A37;
+  --shadow: 0 1px 0 rgba(27, 36, 32, .06), 0 10px 22px -14px rgba(27, 36, 32, .35);
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131716; --paper: #1E2422; --sunk: #181D1B; --ink: #E7EBE8; --muted: #9DA7A2; --line: #343C39;
+    --accent: #9AA8FF; --accent-soft: #262C4B; --accent-ink: #10142A;
+    --food: #F0A65A; --food-soft: #3A2A19; --drink: #5CC8BE; --drink-soft: #163330; --other: #B4A8F1; --other-soft: #2A2640;
+    --late: #FF8A6E; --late-soft: #3B2520; --ok: #7AD29B; --ok-soft: #1B3325; --clip: #090B0A;
+    --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 12px 26px -16px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131716; --paper: #1E2422; --sunk: #181D1B; --ink: #E7EBE8; --muted: #9DA7A2; --line: #343C39;
+  --accent: #9AA8FF; --accent-soft: #262C4B; --accent-ink: #10142A;
+  --food: #F0A65A; --food-soft: #3A2A19; --drink: #5CC8BE; --drink-soft: #163330; --other: #B4A8F1; --other-soft: #2A2640;
+  --late: #FF8A6E; --late-soft: #3B2520; --ok: #7AD29B; --ok-soft: #1B3325; --clip: #090B0A;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 12px 26px -16px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+.muted { color: var(--muted); }
+.sm { font-size: .85rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px; }
+h1 { margin: 0; font-stretch: 64%; font-weight: 800; font-size: clamp(2.75rem, 8vw, 5rem); line-height: .86; letter-spacing: -.012em; }
+.sub { margin: 12px 0 0; color: var(--muted); max-width: 52ch; }
+.top-right { display: grid; justify-items: end; gap: 4px; text-align: right; }
+.top-right p { margin: 0; color: var(--muted); font-size: .95rem; }
+.top-right strong { color: var(--ink); }
+.late-t { color: var(--late); font-weight: 700; }
+.top-right .btn { margin-top: 10px; }
+@media (max-width: 640px) { .top-right { justify-items: start; text-align: left; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: transparent; font-weight: 700; cursor: pointer; line-height: 1.2; white-space: nowrap;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.ghost { border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.danger { border-color: transparent; color: var(--late); padding-left: 6px; padding-right: 6px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.link { border: 0; background: none; color: var(--accent); font-weight: 700; cursor: pointer; padding: 4px 0; }
+.link.sm { font-size: .8rem; padding: 0; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); cursor: pointer; flex: none; padding: 0;
+}
+.icon-btn:hover { background: var(--sunk); color: var(--late); }
+.icon-btn svg { width: 17px; height: 17px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 2px; border-bottom: 1.5px solid var(--line); margin: 0 0 26px; overflow-x: auto; }
+.tab {
+  border: 0; background: none; padding: 10px 14px 9px; font-weight: 700; color: var(--muted); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -1.5px; white-space: nowrap; font-stretch: 88%; font-size: 1.05rem;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.count { display: inline-block; min-width: 1.6em; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--paper); font-size: .78rem; color: var(--muted); text-align: center; }
+
+/* Kind colours */
+.k-food { --kc: var(--food); --ks: var(--food-soft); }
+.k-drink { --kc: var(--drink); --ks: var(--drink-soft); }
+.k-other { --kc: var(--other); --ks: var(--other-soft); }
+.kind { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 700; color: var(--kc); }
+.kind i { width: 8px; height: 8px; border-radius: 50%; background: var(--kc); }
+
+/* Ticket rail */
+.rail-wrap { margin: 0 -20px 30px; padding: 0 20px; }
+.rail-bar { height: 12px; border-radius: 3px; background: linear-gradient(to bottom, color-mix(in srgb, var(--clip) 62%, #fff), var(--clip)); }
+.rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 14px;
+  overflow-x: auto; padding: 0 2px 24px; scroll-snap-type: x proximity;
+}
+.ticket {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; cursor: pointer;
+  background: var(--paper); border: 0; border-top: 6px solid var(--kc); padding: 18px 18px 22px; margin-top: -3px;
+  box-shadow: var(--shadow); scroll-snap-align: start; transition: transform .2s ease;
+}
+.ticket::before {
+  content: ""; position: absolute; top: -7px; left: 50%; width: 46px; height: 12px; transform: translateX(-50%);
+  background: var(--clip); border-radius: 0 0 4px 4px;
+}
+.ticket::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 7px;
+  background: radial-gradient(circle at 5px 0, var(--paper) 4.5px, transparent 5px) 0 0 / 10px 7px repeat-x;
+}
+.ticket:hover { transform: translateY(3px); }
+.ticket[aria-pressed="true"] { transform: translateY(8px); box-shadow: var(--shadow), inset 0 0 0 2px var(--accent); }
+.ticket[aria-pressed="true"]::before { background: var(--accent); }
+.t-date { margin-top: 10px; font-stretch: 62%; font-weight: 800; font-size: 2.7rem; line-height: 1; }
+.hpill { display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+.hpill.up { background: var(--accent-soft); color: var(--accent); }
+.hpill.late { background: var(--late-soft); color: var(--late); }
+.hpill.done { background: var(--ok-soft); color: var(--ok); }
+.t-title { margin: 12px 0 14px; font-weight: 700; font-size: 1.06rem; line-height: 1.25; min-height: 2.5em; }
+.bar { display: block; width: 100%; height: 6px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--kc); border-radius: inherit; }
+.t-meta { margin-top: 8px; font-size: .84rem; color: var(--muted); }
+.add-ticket {
+  align-items: center; justify-content: center; gap: 10px; border: 2px dashed var(--line); background: transparent;
+  box-shadow: none; color: var(--muted); font-weight: 700; min-height: 220px; margin-top: 14px;
+}
+.add-ticket::before, .add-ticket::after { display: none; }
+.add-ticket:hover { color: var(--ink); border-color: var(--ink); transform: none; }
+.add-ticket svg { width: 26px; height: 26px; }
+
+/* Layout */
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto 1fr;
+  grid-template-areas: "detail agenda" "detail rot"; gap: 20px; align-items: start;
+}
+.a-detail { grid-area: detail; } .a-agenda { grid-area: agenda; } .a-rot { grid-area: rot; }
+@media (max-width: 920px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "agenda" "detail" "rot"; }
+}
+.panel { background: var(--paper); padding: 22px; border-radius: 4px; }
+.panel + .panel { margin-top: 20px; }
+h2 { margin: 4px 0 2px; font-stretch: 72%; font-weight: 800; font-size: 2.1rem; line-height: 1.05; }
+h2.sm { font-size: 1.55rem; margin-top: 0; }
+h3 { margin: 0; font-stretch: 88%; font-weight: 700; font-size: 1.08rem; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 28px 0 12px; }
+.d-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 20px; flex-wrap: wrap; }
+.d-meta { margin: 0; color: var(--muted); }
+.note { margin: 2px 0 16px; color: var(--muted); font-size: .92rem; }
+.empty { color: var(--muted); margin: 0; }
+.notice { padding: 16px 18px; background: var(--paper); border-left: 4px solid var(--muted); margin: 0 0 20px; }
+.ro-banner { padding: 10px 14px; background: var(--late-soft); color: var(--late); margin: 0 0 18px; font-size: .95rem; border-radius: 6px; }
+
+/* Menu cards */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.mcard {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 14px;
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; min-height: 140px;
+}
+.mcard:hover { border-color: var(--ink); }
+.role { font-size: .8rem; color: var(--muted); }
+.mname { font-weight: 800; font-stretch: 85%; font-size: 1.18rem; line-height: 1.2; }
+.mname.placeholder { color: var(--muted); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.chip { font-size: .78rem; padding: 2px 8px; border-radius: 999px; background: var(--sunk); color: var(--muted); }
+.st { font-size: .78rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; border: 1.5px solid currentColor; }
+.st-ide { color: var(--muted); }
+.st-trial { color: var(--accent); }
+.st-final { background: var(--ok); border-color: var(--ok); color: var(--paper); }
+.st-drop { color: var(--muted); border-style: dashed; text-decoration: line-through; }
+.mcost { font-size: .86rem; }
+.mcost em { font-style: normal; color: var(--muted); }
+.add-card { flex-direction: row; align-items: center; justify-content: center; border-style: dashed; color: var(--muted); font-weight: 700; gap: 8px; }
+.add-card svg { width: 20px; height: 20px; }
+
+/* Steps and agenda */
+.steps, .agenda { list-style: none; margin: 0; padding: 0; }
+.steps li, .agenda li { padding: 9px 0; border-top: 1px solid var(--line); }
+.steps li:first-child, .agenda li:first-child { border-top: 0; }
+.check { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); cursor: pointer; }
+.check.done .lbl { color: var(--muted); text-decoration: line-through; }
+.due { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.due.late { color: var(--late); font-weight: 700; }
+.from { display: block; padding-left: 32px; font-size: .82rem; color: var(--muted); }
+.brief { margin: 0; padding: 12px 14px; border-left: 4px solid var(--kc); background: var(--ks); white-space: pre-line; font-size: .95rem; border-radius: 0 6px 6px 0; }
+
+/* Rotation */
+.rot { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.rot th, .rot td { text-align: left; padding: 8px 6px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.rot thead th { border-top: 0; font-size: .8rem; color: var(--muted); font-weight: 600; }
+.rot tr.now td { font-weight: 700; }
+.tag { display: inline-block; font-size: .72rem; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-left: 4px; }
+.rot + h3 { margin-top: 18px; }
+
+/* Forms */
+.field { display: grid; gap: 5px; min-width: 0; align-content: start; }
+.field > label, .flabel { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.inp {
+  width: 100%; min-width: 0; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper);
+}
+.inp:hover { border-color: color-mix(in srgb, var(--line) 55%, var(--ink)); }
+.inp:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.inp:disabled { opacity: .7; }
+.inp.sm { padding: 7px 9px; font-size: .95rem; }
+textarea.inp { resize: vertical; min-height: 76px; line-height: 1.45; }
+.num { text-align: right; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 560px) { .g2, .g3 { grid-template-columns: 1fr; } }
+.row-wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-end; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; padding: 5px 13px; border-radius: 999px; cursor: pointer; font-weight: 700; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.stepper { display: inline-flex; align-items: center; gap: 10px; }
+.stepper button { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--line); background: transparent; cursor: pointer; font-weight: 700; font-size: 1.1rem; }
+.stepper output { min-width: 2ch; text-align: center; font-weight: 800; font-size: 1.15rem; }
+.box { border: 1.5px solid var(--line); border-radius: 10px; padding: 16px; }
+.box-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.inline-check { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; cursor: pointer; }
+.inline-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+
+/* Recipe lines */
+.rhead, .rline { display: grid; grid-template-columns: minmax(0, 1fr) 84px 92px 132px 32px; gap: 8px; align-items: center; }
+.rhead { font-size: .78rem; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
+.rline { padding: 6px 0; border-top: 1px dashed var(--line); }
+.rlines > .rline:first-child { border-top: 0; }
+.rcost { font-size: .86rem; text-align: right; line-height: 1.25; }
+.why { display: block; color: var(--muted); font-size: .76rem; }
+@media (max-width: 640px) {
+  .rhead { display: none; }
+  .rline { grid-template-columns: repeat(3, minmax(0, 1fr)) 32px; grid-template-areas: "n n n x" "q u c c"; }
+  .rl-n { grid-area: n; } .rl-q { grid-area: q; } .rl-u { grid-area: u; } .rl-c { grid-area: c; } .rl-x { grid-area: x; }
+}
+.hpp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1.5px solid var(--line); }
+.stat strong { display: block; font-stretch: 75%; font-weight: 800; font-size: 1.65rem; line-height: 1.1; margin-top: 4px; }
+.stat small, .field small { display: block; color: var(--muted); font-size: .78rem; }
+.stat .good { color: var(--ok); } .stat .bad { color: var(--late); }
+@media (max-width: 640px) { .hpp { grid-template-columns: 1fr 1fr; } }
+
+/* Step editor */
+.srow { display: grid; grid-template-columns: 22px minmax(0, 1fr) 156px 32px; gap: 8px; align-items: center; padding: 5px 0; }
+.srow input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+@media (max-width: 560px) { .srow { grid-template-columns: 22px minmax(0, 1fr) 32px; } .srow .sdate { grid-column: 2; grid-row: 2; } }
+
+/* Ingredient + HPP tables */
+.tscroll { overflow-x: auto; }
+table.bt { width: 100%; border-collapse: collapse; min-width: 660px; }
+.bt th { text-align: left; font-size: .8rem; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+.bt td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.bt td.per, .bt td.used, .bt td.r { white-space: nowrap; font-size: .92rem; }
+.bt .r, .bt th.r { text-align: right; }
+.bt tr.click { cursor: pointer; }
+.bt tr.click:hover td { background: var(--sunk); }
+.addrow { display: grid; grid-template-columns: minmax(0, 2fr) 96px 120px 140px auto; gap: 8px; margin-top: 16px; align-items: end; }
+@media (max-width: 680px) { .addrow { grid-template-columns: 1fr 1fr; } .addrow .field:first-child { grid-column: 1 / -1; } }
+
+/* Log */
+.logform { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+@media (max-width: 680px) { .logform { grid-template-columns: 1fr; } }
+.logbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 24px 0 4px; flex-wrap: wrap; }
+.logbar select { width: auto; }
+.log { list-style: none; margin: 0; padding: 0; }
+.log li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.log li:first-child { border-top: 0; }
+.log .when { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: .82rem; color: var(--muted); }
+.log .txt { white-space: pre-line; }
+.log .icon-btn { grid-row: 1 / span 2; grid-column: 2; }
+
+/* Dialog */
+dialog {
+  border: 0; padding: 0; width: min(780px, calc(100% - 24px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  background: var(--paper); color: var(--ink); border-radius: 14px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); overflow: auto;
+}
+dialog::backdrop { background: rgba(14, 19, 17, .55); }
+.dh { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 20px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.dh h2 { font-size: 1.6rem; margin: 2px 0 0; }
+.dbody { padding: 18px 20px 22px; display: grid; gap: 18px; }
+.df {
+  position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--line);
+}
+.df .right { display: flex; gap: 8px; margin-left: auto; }
+@media (max-width: 640px) {
+  dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; max-height: 92vh; max-height: 92dvh; }
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; font-size: .95rem; max-width: calc(100% - 40px);
+  opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50;
+}
+.toast.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="app" id="app"></main>
+<dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-in"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  const BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const STATUS = ['ide', 'trial', 'final', 'drop'];
+  const STATUS_LABEL = { ide: 'Ide', trial: 'Trial', final: 'Final', drop: 'Drop' };
+  const KIND = { food: 'Makanan', drink: 'Minuman', other: 'Lainnya' };
+  const UNITS = ['ml', 'g', 'pcs', 'shot', 'pinch', 'sdm', 'sdt'];
+  const SOP = {
+    drink: [['ice', 'Es (g)', 'number'], ['shake', 'Shake (detik)', 'number'], ['glass', 'Gelas', 'text']],
+    food: [['portion', 'Porsi (g)', 'number'], ['cook', 'Waktu masak', 'text'], ['tool', 'Alat', 'text']],
+    other: [['portion', 'Porsi', 'text'], ['cook', 'Waktu', 'text'], ['tool', 'Alat', 'text']]
+  };
+  const TEMPLATE = [
+    ['Kunci konsep dan brief', -24], ['Sourcing bahan dan kemasan', -21], ['Trial round 1', -17],
+    ['Trial round 2 + revisi', -12], ['Hitung HPP dan harga', -10], ['Tasting dan kunci resep', -8],
+    ['Recipe card + SOP', -6], ['Foto + konten', -4], ['Training staff + dry run', -2], ['Launch', 0]
+  ];
+
+  const S = { db: null, launches: [], log: [], bahan: [], sel: null, tab: 'jadwal', canWrite: true, loaded: false, failed: false, logFilter: 'all' };
+  try { const t = localStorage.getItem('hg-tab'); if (['jadwal', 'bahan', 'log'].includes(t)) S.tab = t; } catch (_) {}
+  const app = document.getElementById('app');
+  const dlg = document.getElementById('dlg');
+  const dlgIn = document.getElementById('dlg-in');
+  let D = null; // open dialog draft
+
+  // ---------- helpers ----------
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const isYmd = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
+  const parse = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+  const today = () => ymd(new Date());
+  const diff = (a, b) => Math.round((parse(b) - parse(a)) / 86400000);
+  const fmt = s => isYmd(s) ? parse(s).getDate() + ' ' + BULAN[parse(s).getMonth()] : '';
+  const fmtY = s => isYmd(s) ? fmt(s) + ' ' + parse(s).getFullYear() : '';
+  const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+  const addMonths = (s, m) => { const d = parse(s); return ymd(new Date(d.getFullYear(), d.getMonth() + m, d.getDate())); };
+  const hLabel = date => { if (!isYmd(date)) return ''; const n = diff(today(), date); return n > 0 ? 'H-' + n : n === 0 ? 'Hari H' : 'H+' + (-n); };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const nf = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+  const nf2 = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
+  const rp = n => 'Rp ' + nf.format(Math.round(n));
+  const rp2 = n => 'Rp ' + nf2.format(n);
+  const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const slug = s => (norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28) || 'launch');
+  function icon(n) {
+    const P = {
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+      trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>',
+      x: '<path d="M6 6l12 12M18 6L6 18"/>',
+      check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+    };
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>';
+  }
+
+  // ---------- data accessors ----------
+  const steps = l => Array.isArray(l && l.steps) ? l.steps : [];
+  const items = l => Array.isArray(l && l.items) ? l.items : [];
+  const kindOf = l => (l && KIND[l.kind]) ? l.kind : 'other';
+  const findL = id => S.launches.find(l => l.id === id);
+  const sorted = () => S.launches.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || num(a.order) - num(b.order));
+  const doneCount = l => steps(l).filter(s => s.done).length;
+  const allDone = l => steps(l).length > 0 && doneCount(l) === steps(l).length;
+  function defaultSel() {
+    const t = today(), list = sorted();
+    const pick = list.find(l => l.date >= t && !allDone(l)) || list.find(l => !allDone(l)) || list[0];
+    return pick ? pick.id : null;
+  }
+  const nextLaunch = () => { const t = today(); return sorted().find(l => l.date >= t && !allDone(l)); };
+  function lateSteps() {
+    const t = today(); let n = 0;
+    S.launches.forEach(l => steps(l).forEach(s => { if (!s.done && isYmd(s.due) && s.due < t) n++; }));
+    return n;
+  }
+  const libFor = name => { const k = norm(name); return k ? S.bahan.find(b => norm(b.name) === k) : null; };
+  function lineCost(r) {
+    if (!r || !String(r.name || '').trim()) return { cost: null, why: '' };
+    const b = libFor(r.name);
+    if (!b) return { cost: null, why: 'belum di daftar', addable: true };
+    if (!(num(r.qty) > 0)) return { cost: null, why: 'isi jumlah' };
+    if ((b.unit || '') !== (r.unit || '')) return { cost: null, why: 'daftar bahan pakai ' + (b.unit || '-') };
+    const size = num(b.packSize), price = num(b.packPrice);
+    if (!(size > 0) || !(price > 0)) return { cost: null, why: 'harga belum diisi' };
+    return { cost: num(r.qty) * price / size, why: '' };
+  }
+  function recipeCost(rec) {
+    let total = 0, known = 0, missing = 0;
+    (rec || []).forEach(r => {
+      if (!String(r.name || '').trim()) return;
+      const c = lineCost(r);
+      if (c.cost != null) { total += c.cost; known++; } else missing++;
+    });
+    return { total, known, missing, complete: known > 0 && missing === 0 };
+  }
+  function usage(name) {
+    const k = norm(name); let n = 0;
+    S.launches.forEach(l => items(l).forEach(it => { if ((it.recipe || []).some(r => norm(r.name) === k)) n++; }));
+    return n;
+  }
+
+  // ---------- toast ----------
+  let toastTimer;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+  }
+
+  // ---------- writes ----------
+  const queues = {};
+  function queueWrite(key, fn) {
+    const p = (queues[key] || Promise.resolve()).then(fn).catch(onWriteError);
+    queues[key] = p; return p;
+  }
+  function onWriteError(e) {
+    const code = e && e.code;
+    if (code === 'invalid_argument') { S.canWrite = false; render(); toast('Perubahan tidak tersimpan: dashboard ini cuma bisa dibaca di tampilan ini.'); }
+    else if (code === 'quota_exceeded') toast('Penyimpanan penuh. Hapus beberapa catatan lama, lalu coba lagi.');
+    else if (code === 'resource_exhausted') toast('Terlalu banyak perubahan sekaligus. Tunggu sebentar, lalu coba lagi.');
+    else toast('Perubahan belum tersimpan. Cek koneksi, lalu coba lagi.');
+  }
+  function mutateLaunch(id, fields, mutator) {
+    const i = S.launches.findIndex(l => l.id === id);
+    if (i < 0 || !S.canWrite || !S.db) return;
+    const copy = clone(S.launches[i]);
+    mutator(copy);
+    S.launches[i] = copy;
+    render();
+    const patch = {};
+    fields.forEach(f => { patch[f] = copy[f] === undefined ? null : copy[f]; });
+    queueWrite('launch:' + id, () => S.db.collection('launches').doc(id).update(patch));
+  }
+  function stripId(o) { const c = Object.assign({}, o); delete c.id; return c; }
+  function addBahan(b) {
+    if (!S.db || !S.canWrite) return null;
+    const id = newId('b');
+    const doc = {
+      name: String(b.name || '').trim().slice(0, 60), unit: UNITS.includes(b.unit) ? b.unit : 'g',
+      packSize: b.packSize === '' || b.packSize == null ? '' : Math.max(0, num(b.packSize)),
+      packPrice: b.packPrice === '' || b.packPrice == null ? '' : Math.max(0, num(b.packPrice))
+    };
+    S.bahan.push(Object.assign({ id }, doc));
+    render(); renderCosts();
+    queueWrite('bahan:' + id, () => S.db.collection('bahan').doc(id).set(doc));
+    return id;
+  }
+  function updateBahan(id, field, value) {
+    const i = S.bahan.findIndex(b => b.id === id);
+    if (i < 0 || !S.db || !S.canWrite) return;
+    const copy = clone(S.bahan[i]);
+    if (field === 'name') copy.name = String(value).trim().slice(0, 60);
+    else if (field === 'unit') copy.unit = UNITS.includes(value) ? value : 'g';
+    else copy[field] = value === '' ? '' : Math.max(0, num(value));
+    S.bahan[i] = copy;
+    render(); renderCosts();
+    queueWrite('bahan:' + id, () => S.db.collection('bahan').doc(id).set(stripId(copy)));
+  }
+
+  // ---------- views ----------
+  function viewHeader() {
+    const d = new Date();
+    const next = S.loaded ? nextLaunch() : null;
+    const late = S.loaded ? lateSteps() : 0;
+    return '<header class="top">' +
+      '<div><h1>R&amp;D Higround</h1><p class="sub">PR RnD Aan. Jadwal launch, resep, HPP, dan catatan trial dalam satu tempat.</p></div>' +
+      '<div class="top-right">' +
+        '<p>Hari ini <strong>' + HARI[d.getDay()] + ', ' + esc(fmtY(ymd(d))) + '</strong></p>' +
+        (next ? '<p>Berikutnya <strong>' + esc(next.title) + '</strong>, ' + esc(hLabel(next.date)) + '</p>' : '') +
+        (late ? '<p class="late-t">' + late + ' langkah telat</p>' : '') +
+        (S.loaded && S.canWrite ? '<button class="btn primary" type="button" data-act="new-launch">' + icon('plus') + 'Tambah launch</button>' : '') +
+      '</div></header>';
+  }
+
+  function viewTabs() {
+    const t = [['jadwal', 'Jadwal', null], ['bahan', 'Bahan & HPP', S.bahan.length], ['log', 'Log trial', S.log.length]];
+    return '<nav class="tabs" role="tablist" aria-label="Bagian dashboard">' + t.map(([id, l, c]) =>
+      '<button class="tab" role="tab" type="button" data-act="tab" data-id="' + id + '" aria-selected="' + (S.tab === id) + '">' + esc(l) +
+      (c != null ? '<span class="count">' + c + '</span>' : '') + '</button>').join('') + '</nav>';
+  }
+
+  function viewRail() {
+    const tickets = sorted().map(l => {
+      const k = kindOf(l), total = steps(l).length, done = doneCount(l), fin = allDone(l);
+      const n = isYmd(l.date) ? diff(today(), l.date) : 0;
+      const hc = fin ? 'done' : n < 0 ? 'late' : 'up';
+      const its = items(l), finals = its.filter(i => i.status === 'final').length;
+      const pct = total ? Math.round(done / total * 100) : 0;
+      return '<button class="ticket k-' + k + '" type="button" data-act="sel" data-id="' + esc(l.id) + '" aria-pressed="' + (S.sel === l.id) + '">' +
+        '<span class="kind"><i></i>' + KIND[k] + '</span>' +
+        '<span class="t-date">' + esc(fmt(l.date) || 'Tanpa tanggal') + '</span>' +
+        '<span class="hpill ' + hc + '">' + (fin ? 'Beres' : esc(hLabel(l.date))) + '</span>' +
+        '<span class="t-title">' + esc(l.title) + '</span>' +
+        '<span class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
+        '<span class="t-meta">' + done + '/' + total + ' langkah' + (its.length ? ', ' + finals + '/' + its.length + ' menu final' : '') + '</span>' +
+      '</button>';
+    }).join('');
+    const add = S.canWrite ? '<button class="ticket add-ticket" type="button" data-act="new-launch">' + icon('plus') + '<span>Tambah launch</span></button>' : '';
+    return '<div class="rail-wrap"><div class="rail-bar" aria-hidden="true"></div><div class="rail" role="group" aria-label="Jadwal launch">' + tickets + add + '</div></div>';
+  }
+
+  function stepRow(l, s) {
+    const late = !s.done && isYmd(s.due) && s.due < today();
+    return '<label class="check' + (s.done ? ' done' : '') + '">' +
+      '<input type="checkbox" data-step="' + esc(l.id) + '|' + esc(s.id) + '"' + (s.done ? ' checked' : '') + (S.canWrite ? '' : ' disabled') + ' data-key="st:' + esc(l.id) + ':' + esc(s.id) + '">' +
+      '<span class="lbl">' + esc(s.label) + '</span>' +
+      '<span class="due' + (late ? ' late' : '') + '">' + (isYmd(s.due) ? (late ? 'telat, ' : '') + esc(fmt(s.due)) : '') + '</span>' +
+    '</label>';
+  }
+
+  function menuCard(l, it) {
+    const lines = (it.recipe || []).filter(r => String(r.name || '').trim()).length;
+    const rc = recipeCost(it.recipe);
+    const price = num(it.price);
+    let cost = '';
+    if (lines) {
+      if (rc.complete) cost = 'HPP ' + rp(rc.total);
+      else if (rc.known) cost = 'HPP ' + rp(rc.total) + ' <em>(' + rc.missing + ' bahan belum kehitung)</em>';
+      else cost = '<em>HPP: isi harga bahan dulu</em>';
+    }
+    let sell = '';
+    if (price > 0) sell = (cost ? '<br>' : '') + 'Jual ' + rp(price) + (rc.complete ? ' <em>(food cost ' + Math.round(rc.total / price * 100) + '%)</em>' : '');
+    return '<button class="mcard" type="button" data-act="open-item" data-id="' + esc(l.id) + '|' + esc(it.id) + '">' +
+      '<span class="role">' + esc(it.role || 'Menu') + '</span>' +
+      '<span class="mname' + (it.name ? '' : ' placeholder') + '">' + esc(it.name || 'Belum ada nama') + '</span>' +
+      (cost || sell ? '<span class="mcost">' + cost + sell + '</span>' : '') +
+      '<span class="chips"><span class="st st-' + esc(STATUS.includes(it.status) ? it.status : 'ide') + '">' + (STATUS_LABEL[it.status] || 'Ide') + '</span>' +
+        '<span class="chip">Trial ' + num(it.trials) + '</span>' + (lines ? '<span class="chip">' + lines + ' bahan</span>' : '') + '</span>' +
+    '</button>';
+  }
+
+  function viewDetail() {
+    const l = findL(S.sel);
+    if (!l) return '<section class="panel a-detail"><p class="empty">Pilih salah satu tiket di atas.</p></section>';
+    const k = kindOf(l);
+    const cards = items(l).map(it => menuCard(l, it)).join('') +
+      (S.canWrite ? '<button class="mcard add-card" type="button" data-act="new-item" data-id="' + esc(l.id) + '">' + icon('plus') + '<span>Tambah menu</span></button>' : '');
+    const st = steps(l).length
+      ? '<ul class="steps">' + steps(l).map(s => '<li>' + stepRow(l, s) + '</li>').join('') + '</ul>'
+      : '<p class="empty">Belum ada langkah.' + (S.canWrite ? ' Klik "Atur langkah" untuk menambahkan.' : '') + '</p>';
+    const meta = 'Launch ' + (fmtY(l.date) || 'belum dijadwalkan') + (isYmd(l.date) ? ', ' + hLabel(l.date) : '') + (num(l.rotateMonths) > 0 ? ', rotasi tiap ' + num(l.rotateMonths) + ' bulan' : '');
+    return '<section class="panel a-detail k-' + k + '" aria-labelledby="h-detail">' +
+      '<div class="d-head"><div><span class="kind"><i></i>' + KIND[k] + '</span><h2 id="h-detail">' + esc(l.title) + '</h2><p class="d-meta">' + esc(meta) + '</p></div>' +
+        (S.canWrite ? '<button class="btn ghost" type="button" data-act="edit-launch" data-id="' + esc(l.id) + '">' + icon('edit') + 'Edit launch</button>' : '') + '</div>' +
+      '<div class="sec-head"><h3>Menu</h3><span class="muted sm">Klik kartu untuk isi resep, HPP, dan SOP</span></div>' +
+      (cards ? '<div class="menu-grid">' + cards + '</div>' : '<p class="empty">Belum ada menu.</p>') +
+      '<div class="sec-head"><h3>Langkah</h3>' + (S.canWrite ? '<button class="link" type="button" data-act="edit-steps" data-id="' + esc(l.id) + '">Atur langkah</button>' : '') + '</div>' + st +
+      (l.brief ? '<div class="sec-head"><h3>Brief</h3></div><p class="brief">' + esc(l.brief) + '</p>' : '') +
+    '</section>';
+  }
+
+  function viewAgenda() {
+    const t = today(), end = addDays(t, 7), rows = [];
+    sorted().forEach(l => steps(l).forEach(s => { if (!s.done && isYmd(s.due) && s.due <= end) rows.push({ l, s }); }));
+    rows.sort((a, b) => a.s.due.localeCompare(b.s.due));
+    return '<section class="panel a-agenda" aria-labelledby="h-week"><h2 class="sm" id="h-week">7 hari ke depan</h2>' +
+      '<p class="note">Langkah telat dan yang jatuh tempo sampai ' + esc(fmt(end)) + ', dari semua launch.</p>' +
+      (rows.length ? '<ul class="agenda">' + rows.map(r => '<li>' + stepRow(r.l, r.s) + '<span class="from">' + esc(r.l.title) + '</span></li>').join('') + '</ul>'
+        : '<p class="empty">Aman, tidak ada langkah yang jatuh tempo minggu ini.</p>') +
+    '</section>';
+  }
+
+  function viewRotation() {
+    const t = today();
+    const rots = sorted().filter(l => num(l.rotateMonths) > 0 && isYmd(l.date));
+    if (!rots.length) return '';
+    let html = '';
+    rots.forEach(l => {
+      const rows = [];
+      for (let i = 0; i < 4; i++) {
+        const date = addMonths(l.date, num(l.rotateMonths) * i);
+        rows.push({ n: i + 1, date, start: i === 0 ? null : addDays(date, -42) });
+      }
+      const cur = rows.find(r => r.date >= t) || rows[rows.length - 1];
+      html += '<h3>' + esc(l.title) + '</h3><table class="rot"><thead><tr><th>Batch</th><th>Launch</th><th>Mulai R&amp;D</th></tr></thead><tbody>' +
+        rows.map(r => '<tr class="' + (r === cur ? 'now' : '') + '"><td>' + r.n + (r === cur ? '<span class="tag">berikutnya</span>' : '') + '</td><td>' + esc(fmtY(r.date)) + '</td><td>' + (r.start ? esc(fmtY(r.start)) : 'sekarang') + '</td></tr>').join('') +
+        '</tbody></table>';
+    });
+    return '<section class="panel a-rot" aria-labelledby="h-rot"><h2 class="sm" id="h-rot">Rotasi</h2><p class="note">R&amp;D batch berikutnya mulai 6 minggu sebelum launch.</p>' + html + '</section>';
+  }
+
+  function viewJadwal() {
+    if (!S.launches.length) {
+      return viewRail() + '<p class="notice">Belum ada launch. ' + (S.canWrite ? 'Klik "Tambah launch" untuk mulai.' : '') + '</p>';
+    }
+    return viewRail() + '<div class="layout">' + viewDetail() + viewAgenda() + viewRotation() + '</div>';
+  }
+
+  function viewBahan() {
+    const ro = S.canWrite ? '' : ' disabled';
+    const list = S.bahan.slice().sort((a, b) => norm(a.name).localeCompare(norm(b.name)));
+    const rows = list.map(b => {
+      const per = num(b.packSize) > 0 && num(b.packPrice) > 0 ? rp2(num(b.packPrice) / num(b.packSize)) + ' / ' + esc(b.unit || '') : '<span class="muted">belum lengkap</span>';
+      const used = usage(b.name);
+      return '<tr>' +
+        '<td><input class="inp sm" data-b="' + esc(b.id) + '|name" data-key="b:' + esc(b.id) + ':name" value="' + esc(b.name) + '" aria-label="Nama bahan" maxlength="60"' + ro + '></td>' +
+        '<td><select class="inp sm" data-b="' + esc(b.id) + '|unit" data-key="b:' + esc(b.id) + ':unit" aria-label="Satuan ' + esc(b.name) + '"' + ro + '>' + UNITS.map(u => '<option' + (u === b.unit ? ' selected' : '') + '>' + u + '</option>').join('') + '</select></td>' +
+        '<td><input class="inp sm num" type="number" min="0" step="any" data-b="' + esc(b.id) + '|packSize" data-key="b:' + esc(b.id) + ':size" value="' + esc(b.packSize) + '" aria-label="Isi kemasan ' + esc(b.name) + '"' + ro + '></td>' +
+        '<td><input class="inp sm num" type="number" min="0" step="any" data-b="' + esc(b.id) + '|packPrice" data-key="b:' + esc(b.id) + ':price" value="' + esc(b.packPrice) + '" aria-label="Harga kemasan ' + esc(b.name) + '"' + ro + '></td>' +
+        '<td class="per">' + per + '</td>' +
+        '<td class="used">' + (used ? used + ' menu' : '<span class="muted">-</span>') + '</td>' +
+        '<td>' + (S.canWrite ? '<button class="icon-btn" type="button" data-act="del-bahan" data-id="' + esc(b.id) + '" aria-label="Hapus ' + esc(b.name) + '">' + icon('trash') + '</button>' : '') + '</td>' +
+      '</tr>';
+    }).join('');
+    const addForm = S.canWrite ? '<form class="addrow" id="bahan-form">' +
+      '<div class="field"><label for="nb-name">Bahan baru</label><input id="nb-name" class="inp" data-keep data-key="nb-name" placeholder="mis. Chicken luncheon" maxlength="60"></div>' +
+      '<div class="field"><label for="nb-unit">Satuan</label><select id="nb-unit" class="inp" data-keep data-key="nb-unit">' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="nb-size">Isi kemasan</label><input id="nb-size" class="inp num" type="number" min="0" step="any" data-keep data-key="nb-size" placeholder="1000"></div>' +
+      '<div class="field"><label for="nb-price">Harga kemasan (Rp)</label><input id="nb-price" class="inp num" type="number" min="0" step="any" data-keep data-key="nb-price" placeholder="25000"></div>' +
+      '<button class="btn primary" type="submit">' + icon('plus') + 'Tambah</button></form>' : '';
+
+    const menuRows = [];
+    sorted().forEach(l => items(l).forEach(it => {
+      if (!(it.recipe || []).some(r => String(r.name || '').trim()) && !num(it.price)) return;
+      const rc = recipeCost(it.recipe), price = num(it.price);
+      const fc = rc.complete && price > 0 ? Math.round(rc.total / price * 100) : null;
+      menuRows.push('<tr class="click" data-act="open-item" data-id="' + esc(l.id) + '|' + esc(it.id) + '" tabindex="0">' +
+        '<td><strong>' + esc(it.name || 'Belum ada nama') + '</strong><br><span class="muted sm">' + esc(l.title) + '</span></td>' +
+        '<td><span class="st st-' + esc(STATUS.includes(it.status) ? it.status : 'ide') + '">' + (STATUS_LABEL[it.status] || 'Ide') + '</span></td>' +
+        '<td class="r">' + (rc.known ? rp(rc.total) + (rc.missing ? '<br><span class="muted sm">' + rc.missing + ' bahan belum</span>' : '') : '<span class="muted">-</span>') + '</td>' +
+        '<td class="r">' + (price ? rp(price) : '<span class="muted">-</span>') + '</td>' +
+        '<td class="r">' + (fc != null ? fc + '%' : '<span class="muted">-</span>') + '</td></tr>');
+    }));
+
+    return '<section class="panel"><h2 class="sm">Daftar bahan</h2>' +
+      '<p class="note">Isi harga beli per kemasan sekali, HPP di semua resep kehitung otomatis. Nama dan satuan bahan di resep harus sama dengan di sini.</p>' +
+      (list.length ? '<div class="tscroll"><table class="bt"><thead><tr><th>Bahan</th><th>Satuan</th><th class="r">Isi kemasan</th><th class="r">Harga kemasan (Rp)</th><th>Harga per satuan</th><th>Dipakai</th><th><span class="sr">Hapus</span></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        : '<p class="empty">Belum ada bahan.</p>') + addForm + '</section>' +
+      '<section class="panel"><h2 class="sm">HPP per menu</h2><p class="note">Klik baris untuk buka resepnya.</p>' +
+      (menuRows.length ? '<div class="tscroll"><table class="bt"><thead><tr><th>Menu</th><th>Status</th><th class="r">HPP</th><th class="r">Harga jual</th><th class="r">Food cost</th></tr></thead><tbody>' + menuRows.join('') + '</tbody></table></div>'
+        : '<p class="empty">Belum ada menu dengan resep. Isi resep dari kartu menu di tab Jadwal.</p>') + '</section>';
+  }
+
+  function viewLog() {
+    const list = sorted();
+    const titleOf = id => { const l = findL(id); return l ? l.title : 'Umum'; };
+    const kindFor = id => { const l = findL(id); return l ? kindOf(l) : 'other'; };
+    const entries = S.log.filter(e => S.logFilter === 'all' || (e.launch || '') === S.logFilter);
+    const opts = '<option value="">Umum</option>' + list.map(l => '<option value="' + esc(l.id) + '"' + (l.id === S.sel ? ' selected' : '') + '>' + esc(l.title) + '</option>').join('');
+    const fopts = '<option value="all">Semua launch</option><option value=""' + (S.logFilter === '' ? ' selected' : '') + '>Umum</option>' +
+      list.map(l => '<option value="' + esc(l.id) + '"' + (S.logFilter === l.id ? ' selected' : '') + '>' + esc(l.title) + '</option>').join('');
+    const lis = entries.map(e => {
+      const d = new Date(e.at);
+      const when = isNaN(d) ? '' : HARI[d.getDay()] + ' ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ', ' + pad(d.getHours()) + '.' + pad(d.getMinutes());
+      return '<li><span class="when"><span class="kind k-' + kindFor(e.launch) + '"><i></i>' + esc(titleOf(e.launch)) + '</span><span>' + esc(when) + '</span></span>' +
+        '<span class="txt">' + esc(e.text) + '</span>' +
+        (S.canWrite ? '<button class="icon-btn" type="button" data-act="del-log" data-id="' + esc(e.id) + '" aria-label="Hapus catatan">' + icon('trash') + '</button>' : '') + '</li>';
+    }).join('');
+    return '<section class="panel"><h2 class="sm">Log trial</h2><p class="note">Catat tiap trial biar iterasi gak hilang: rasio, waktu, hasil tasting.</p>' +
+      (S.canWrite ? '<form class="logform" id="logform">' +
+        '<div class="field"><label for="log-l">Launch</label><select id="log-l" class="inp" data-keep data-key="log-l">' + opts + '</select></div>' +
+        '<div class="field"><label for="log-t">Catatan</label><textarea id="log-t" class="inp" rows="2" maxlength="1200" data-keep data-key="log-t" placeholder="mis. Nugget v2: luncheon 70%, ayam 30%, lebih juicy"></textarea></div>' +
+        '<button class="btn primary" type="submit">' + icon('check') + 'Catat</button></form>' : '') +
+      '<div class="logbar"><span class="muted">' + entries.length + ' catatan</span><label><span class="sr">Filter launch</span><select id="log-filter" class="inp sm">' + fopts + '</select></label></div>' +
+      (lis ? '<ul class="log">' + lis + '</ul>' : '<p class="empty">Belum ada catatan di sini.</p>') + '</section>';
+  }
+
+  function render() {
+    const ae = document.activeElement;
+    const inApp = ae && app.contains(ae);
+    const key = inApp && ae.dataset ? ae.dataset.key : null;
+    const val = inApp && 'value' in ae ? ae.value : null;
+    const selStart = inApp && typeof ae.selectionStart === 'number' ? ae.selectionStart : null;
+    const keep = {};
+    app.querySelectorAll('[data-keep]').forEach(el => { keep[el.id] = el.value; });
+
+    let html = viewHeader();
+    if (S.loaded && !S.canWrite) html += '<p class="ro-banner">Dashboard ini cuma bisa dibaca di tampilan ini. Perubahan tidak akan tersimpan.</p>';
+    if (S.failed) html += '<p class="notice">Data dashboard tidak bisa dimuat di tampilan ini. Buka dari link artifact di claude.ai sambil login.</p>';
+    else if (!S.loaded) html += '<p class="notice">Memuat data dashboard…</p>';
+    else html += viewTabs() + (S.tab === 'bahan' ? viewBahan() : S.tab === 'log' ? viewLog() : viewJadwal());
+    app.innerHTML = html;
+
+    Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el && app.contains(el) && keep[id]) el.value = keep[id]; });
+    if (key) {
+      const el = app.querySelector('[data-key="' + CSS.escape(key) + '"]');
+      if (el) {
+        if (val != null && el.type !== 'checkbox' && el.tagName !== 'SELECT') el.value = val;
+        el.focus({ preventScroll: true });
+        if (selStart != null && el.setSelectionRange) { try { el.setSelectionRange(selStart, selStart); } catch (_) {} }
+      }
+    }
+  }
+
+  // ---------- dialogs ----------
+  function openDlg(focusSel) {
+    renderDlg();
+    if (!dlg.open) dlg.showModal();
+    if (focusSel) { const el = dlgIn.querySelector(focusSel); if (el) el.focus(); }
+  }
+  function closeDlg() { D = null; if (dlg.open) dlg.close(); dlgIn.innerHTML = ''; }
+  dlg.addEventListener('close', () => { D = null; dlgIn.innerHTML = ''; });
+
+  function renderDlg(focusSel) {
+    if (!D) return;
+    dlgIn.innerHTML = D.type === 'item' ? dlgItem() : D.type === 'launch' ? dlgLaunch() : dlgSteps();
+    if (D.type === 'item') renderCosts();
+    if (focusSel) { const el = dlgIn.querySelector(focusSel); if (el) el.focus(); }
+  }
+  const dlgHead = (title, sub) => '<div class="dh"><div>' + (sub || '') + '<h2 id="dlg-title">' + esc(title) + '</h2></div>' +
+    '<button class="icon-btn" type="button" data-act="dlg-close" aria-label="Tutup">' + icon('x') + '</button></div>';
+  const unitOpts = sel => UNITS.map(u => '<option' + (u === sel ? ' selected' : '') + '>' + u + '</option>').join('');
+
+  function openItem(lid, iid) {
+    const l = findL(lid); if (!l) return;
+    const found = iid ? items(l).find(x => x.id === iid) : null;
+    const base = found ? clone(found) : { id: newId('m'), role: '', name: '', status: 'ide', trials: 0, note: '' };
+    base.recipe = Array.isArray(base.recipe) ? base.recipe.map(r => Object.assign({}, r)) : [];
+    base.sop = Object.assign({}, base.sop || {});
+    if (base.price == null) base.price = '';
+    if (base.targetFc == null || base.targetFc === '') base.targetFc = 30;
+    if (!base.recipe.length) base.recipe.push({ name: '', qty: '', unit: kindOf(l) === 'drink' ? 'ml' : 'g' });
+    D = { type: 'item', lid, isNew: !found, data: base };
+    openDlg(found ? null : '#f-name');
+  }
+
+  function dlgItem() {
+    const l = findL(D.lid) || {};
+    const k = kindOf(l), it = D.data, ro = S.canWrite ? '' : ' disabled';
+    const lines = it.recipe.map((r, i) =>
+      '<div class="rline">' +
+        '<input class="inp sm rl-n" list="bahan-list" data-rl="' + i + '|name" value="' + esc(r.name) + '" placeholder="Bahan" aria-label="Bahan ' + (i + 1) + '" maxlength="60"' + ro + '>' +
+        '<input class="inp sm num rl-q" type="number" min="0" step="any" inputmode="decimal" data-rl="' + i + '|qty" value="' + esc(r.qty) + '" placeholder="0" aria-label="Jumlah bahan ' + (i + 1) + '"' + ro + '>' +
+        '<select class="inp sm rl-u" data-rl="' + i + '|unit" aria-label="Satuan bahan ' + (i + 1) + '"' + ro + '>' + unitOpts(r.unit) + '</select>' +
+        '<span class="rcost rl-c" data-rc="' + i + '"></span>' +
+        (S.canWrite ? '<button class="icon-btn rl-x" type="button" data-act="rl-del" data-i="' + i + '" aria-label="Hapus bahan ' + (i + 1) + '">' + icon('x') + '</button>' : '<span></span>') +
+      '</div>').join('');
+    const sopF = SOP[k];
+    return dlgHead(D.isNew ? 'Menu baru' : (it.name || 'Edit menu'), '<span class="kind k-' + k + '"><i></i>' + esc(l.title || '') + '</span>') +
+      '<div class="dbody">' +
+        '<div class="g2">' +
+          '<div class="field"><label for="f-name">Nama menu</label><input id="f-name" class="inp" data-f="name" value="' + esc(it.name) + '" placeholder="Nama kerja menu" maxlength="80"' + ro + '></div>' +
+          '<div class="field"><label for="f-role">Slot atau target</label><input id="f-role" class="inp" data-f="role" value="' + esc(it.role) + '" placeholder="mis. Makanan berat, target anak" maxlength="80"' + ro + '></div>' +
+        '</div>' +
+        '<div class="row-wrap">' +
+          '<div class="field"><span class="flabel" id="lbl-st">Status</span><div class="seg" role="group" aria-labelledby="lbl-st">' +
+            STATUS.map(s => '<button type="button" data-act="status" data-v="' + s + '" aria-pressed="' + (it.status === s) + '"' + ro + '>' + STATUS_LABEL[s] + '</button>').join('') + '</div></div>' +
+          '<div class="field"><span class="flabel" id="lbl-tr">Jumlah trial</span><div class="stepper" role="group" aria-labelledby="lbl-tr">' +
+            '<button type="button" data-act="trial" data-v="-1" aria-label="Kurangi trial"' + ro + '>−</button><output id="trial-out">' + num(it.trials) + '</output>' +
+            '<button type="button" data-act="trial" data-v="1" aria-label="Tambah trial"' + ro + '>+</button></div></div>' +
+        '</div>' +
+        '<div class="box">' +
+          '<div class="box-h"><h3>Resep per porsi</h3><span class="muted sm">Pilih bahan dari daftar biar HPP kehitung</span></div>' +
+          '<div class="rhead"><span>Bahan</span><span class="num">Jumlah</span><span>Satuan</span><span class="num">Biaya</span><span></span></div>' +
+          '<div class="rlines">' + lines + '</div>' +
+          (S.canWrite ? '<button class="link" type="button" data-act="rl-add">+ Tambah bahan</button>' : '') +
+          '<div class="hpp">' +
+            '<div class="stat"><span class="flabel">HPP</span><strong data-o="hpp">-</strong><small data-o="hppnote"></small></div>' +
+            '<div class="field"><label for="f-price">Harga jual (Rp)</label><input id="f-price" class="inp num" type="number" min="0" step="500" inputmode="numeric" data-f="price" value="' + esc(it.price) + '"' + ro + '></div>' +
+            '<div class="stat"><span class="flabel">Food cost</span><strong data-o="fc">-</strong><small data-o="fcnote"></small></div>' +
+            '<div class="field"><label for="f-target">Target food cost (%)</label><input id="f-target" class="inp num" type="number" min="1" max="100" step="1" data-f="targetFc" value="' + esc(it.targetFc) + '"' + ro + '><small data-o="sugg"></small></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="box">' +
+          '<div class="box-h"><h3>SOP penyajian</h3></div>' +
+          '<div class="g3">' + sopF.map(([key, lab, type]) =>
+            '<div class="field"><label for="sop-' + key + '">' + lab + '</label><input id="sop-' + key + '" class="inp' + (type === 'number' ? ' num' : '') + '" type="' + type + '"' + (type === 'number' ? ' min="0" step="any"' : '') + ' data-sop="' + key + '" value="' + esc(it.sop[key]) + '"' + ro + '></div>').join('') + '</div>' +
+          '<div class="field" style="margin-top:12px"><label for="sop-serve">Langkah penyajian</label><textarea id="sop-serve" class="inp" rows="3" data-sop="serve" placeholder="Urutan kerja dari order masuk sampai disajikan"' + ro + '>' + esc(it.sop.serve) + '</textarea></div>' +
+        '</div>' +
+        '<div class="field"><label for="f-note">Catatan R&amp;D</label><textarea id="f-note" class="inp" rows="3" data-f="note" placeholder="Feedback tasting, masalah, ide revisi"' + ro + '>' + esc(it.note) + '</textarea></div>' +
+      '</div>' +
+      '<datalist id="bahan-list">' + S.bahan.map(b => '<option value="' + esc(b.name) + '"></option>').join('') + '</datalist>' +
+      '<div class="df">' + (!D.isNew && S.canWrite ? '<button class="btn danger" type="button" data-act="del-item">' + icon('trash') + 'Hapus menu</button>' : '') +
+        '<div class="right"><button class="btn ghost" type="button" data-act="dlg-close">Batal</button>' +
+        (S.canWrite ? '<button class="btn primary" type="button" data-act="save-item">' + icon('check') + 'Simpan</button>' : '') + '</div></div>';
+  }
+
+  function renderCosts() {
+    if (!D || D.type !== 'item' || !dlg.open && !dlgIn.innerHTML) return;
+    const it = D.data;
+    it.recipe.forEach((r, i) => {
+      const el = dlgIn.querySelector('[data-rc="' + i + '"]'); if (!el) return;
+      const c = lineCost(r);
+      el.innerHTML = c.cost != null ? rp2(Math.round(c.cost * 100) / 100)
+        : c.why ? '<span class="why">' + esc(c.why) + '</span>' + (c.addable && S.canWrite ? '<button class="link sm" type="button" data-act="rl-addlib" data-i="' + i + '">Tambah ke daftar</button>' : '') : '';
+    });
+    const rc = recipeCost(it.recipe), price = num(it.price), target = num(it.targetFc);
+    const set = (k, v) => { const el = dlgIn.querySelector('[data-o="' + k + '"]'); if (el) el.innerHTML = v; };
+    set('hpp', rc.known ? rp(rc.total) : '-');
+    set('hppnote', rc.missing ? rc.missing + ' bahan belum kehitung' : rc.known ? 'semua bahan kehitung' : 'isi bahan dan harganya');
+    if (rc.complete && price > 0) {
+      const fc = rc.total / price * 100;
+      set('fc', '<span class="' + (target && fc > target ? 'bad' : 'good') + '">' + Math.round(fc) + '%</span>');
+      set('fcnote', 'margin kotor ' + rp(price - rc.total));
+    } else { set('fc', '-'); set('fcnote', price > 0 ? 'tunggu HPP lengkap' : 'isi harga jual'); }
+    set('sugg', rc.complete && target > 0 ? 'Saran harga: ' + rp(Math.ceil(rc.total / (target / 100) / 1000) * 1000) : '');
+  }
+
+  function normalizeItem(d) {
+    return {
+      id: d.id,
+      role: String(d.role || '').trim().slice(0, 80),
+      name: String(d.name || '').trim().slice(0, 80),
+      status: STATUS.includes(d.status) ? d.status : 'ide',
+      trials: Math.max(0, Math.round(num(d.trials))),
+      note: String(d.note || '').slice(0, 1500),
+      price: d.price === '' || d.price == null ? '' : Math.max(0, num(d.price)),
+      targetFc: d.targetFc === '' || d.targetFc == null ? 30 : Math.min(100, Math.max(0, num(d.targetFc))),
+      recipe: (d.recipe || []).filter(r => String(r.name || '').trim()).slice(0, 40).map(r => ({
+        name: String(r.name).trim().slice(0, 60), qty: r.qty === '' || r.qty == null ? '' : Math.max(0, num(r.qty)), unit: UNITS.includes(r.unit) ? r.unit : 'g'
+      })),
+      sop: Object.fromEntries(Object.entries(d.sop || {}).filter(([, v]) => String(v == null ? '' : v).trim()).map(([k, v]) => [k, String(v).slice(0, 600)]))
+    };
+  }
+  function saveItem() {
+    const it = normalizeItem(D.data);
+    const lid = D.lid;
+    mutateLaunch(lid, ['items'], c => {
+      c.items = items(c);
+      const i = c.items.findIndex(x => x.id === it.id);
+      if (i >= 0) c.items[i] = it; else c.items.push(it);
+    });
+    closeDlg(); toast('Menu tersimpan.');
+  }
+  function deleteItem() {
+    const it = D.data;
+    if (!confirm('Hapus menu "' + (it.name || it.role || 'ini') + '"?')) return;
+    const lid = D.lid;
+    mutateLaunch(lid, ['items'], c => { c.items = items(c).filter(x => x.id !== it.id); });
+    closeDlg(); toast('Menu dihapus.');
+  }
+
+  function openLaunch(lid) {
+    const l = lid ? findL(lid) : null;
+    D = {
+      type: 'launch', lid, isNew: !l,
+      data: l ? { title: l.title || '', date: l.date || '', kind: kindOf(l), brief: l.brief || '', rotateMonths: num(l.rotateMonths) }
+              : { title: '', date: '', kind: 'food', brief: '', rotateMonths: 0, useTemplate: true }
+    };
+    openDlg('#l-title');
+  }
+  function dlgLaunch() {
+    const d = D.data;
+    return dlgHead(D.isNew ? 'Launch baru' : 'Edit launch') +
+      '<div class="dbody">' +
+        '<div class="field"><label for="l-title">Nama launch</label><input id="l-title" class="inp" data-f="title" value="' + esc(d.title) + '" placeholder="mis. Menu Natal" maxlength="80"></div>' +
+        '<div class="g3">' +
+          '<div class="field"><label for="l-date">Tanggal launch</label><input id="l-date" class="inp" type="date" data-f="date" value="' + esc(d.date) + '"></div>' +
+          '<div class="field"><label for="l-kind">Jenis</label><select id="l-kind" class="inp" data-f="kind">' + Object.keys(KIND).map(k => '<option value="' + k + '"' + (d.kind === k ? ' selected' : '') + '>' + KIND[k] + '</option>').join('') + '</select></div>' +
+          '<div class="field"><label for="l-rot">Rotasi tiap (bulan)</label><input id="l-rot" class="inp num" type="number" min="0" max="24" step="1" data-f="rotateMonths" value="' + esc(d.rotateMonths) + '"><small>Isi 0 kalau tidak dirotasi</small></div>' +
+        '</div>' +
+        '<div class="field"><label for="l-brief">Brief</label><textarea id="l-brief" class="inp" rows="5" data-f="brief" placeholder="Target, bahan yang mau dimaksimalkan, contoh menu">' + esc(d.brief) + '</textarea></div>' +
+        (D.isNew ? '<label class="inline-check"><input type="checkbox" data-f="useTemplate"' + (d.useTemplate ? ' checked' : '') + '><span>Isi langkah standar, dihitung mundur dari tanggal launch</span></label>' : '') +
+      '</div>' +
+      '<div class="df">' + (!D.isNew ? '<button class="btn danger" type="button" data-act="del-launch">' + icon('trash') + 'Hapus launch</button>' : '') +
+        '<div class="right"><button class="btn ghost" type="button" data-act="dlg-close">Batal</button><button class="btn primary" type="button" data-act="save-launch">' + icon('check') + 'Simpan</button></div></div>';
+  }
+  function templateSteps(date, existing) {
+    const have = new Set((existing || []).map(s => norm(s.label)));
+    return TEMPLATE.filter(([label]) => !have.has(norm(label))).map(([label, off]) => ({ id: newId('s'), label, due: addDays(date, off), done: false }));
+  }
+  function saveLaunch() {
+    const d = D.data;
+    const title = String(d.title || '').trim().slice(0, 80);
+    if (!title) { toast('Isi nama launch dulu.'); return; }
+    if (!isYmd(d.date)) { toast('Isi tanggal launch dulu.'); return; }
+    const rot = Math.max(0, Math.min(24, Math.round(num(d.rotateMonths))));
+    const kind = KIND[d.kind] ? d.kind : 'other';
+    const brief = String(d.brief || '').slice(0, 2000);
+    if (D.isNew) {
+      if (!S.db || !S.canWrite) return;
+      const id = slug(title) + '-' + Date.now().toString(36).slice(-4);
+      const doc = { title, date: d.date, kind, brief, order: Date.now(), rotateMonths: rot, steps: d.useTemplate ? templateSteps(d.date) : [], items: [] };
+      S.launches.push(Object.assign({ id }, doc));
+      S.sel = id; S.tab = 'jadwal';
+      closeDlg(); render();
+      queueWrite('launch:' + id, () => S.db.collection('launches').doc(id).set(doc));
+      toast('Launch ditambahkan.');
+    } else {
+      const lid = D.lid;
+      closeDlg();
+      mutateLaunch(lid, ['title', 'date', 'kind', 'brief', 'rotateMonths'], c => { c.title = title; c.date = d.date; c.kind = kind; c.brief = brief; c.rotateMonths = rot; });
+      toast('Launch tersimpan.');
+    }
+  }
+  function deleteLaunch() {
+    const l = findL(D.lid); if (!l || !S.db || !S.canWrite) return;
+    if (!confirm('Hapus launch "' + l.title + '" beserta semua langkah dan menunya?')) return;
+    const id = l.id;
+    closeDlg();
+    S.launches = S.launches.filter(x => x.id !== id);
+    S.sel = defaultSel(); render();
+    queueWrite('launch:' + id, () => S.db.collection('launches').doc(id).delete());
+    toast('Launch dihapus.');
+  }
+
+  function openSteps(lid) {
+    const l = findL(lid); if (!l) return;
+    D = { type: 'steps', lid, data: { steps: clone(steps(l)) } };
+    openDlg();
+  }
+  function dlgSteps() {
+    const l = findL(D.lid) || {};
+    const rows = D.data.steps.map((s, i) =>
+      '<div class="srow">' +
+        '<input type="checkbox" data-st="' + i + '|done"' + (s.done ? ' checked' : '') + ' aria-label="Langkah ' + (i + 1) + ' selesai">' +
+        '<input class="inp sm" data-st="' + i + '|label" value="' + esc(s.label) + '" placeholder="Nama langkah" aria-label="Nama langkah ' + (i + 1) + '" maxlength="140">' +
+        '<input class="inp sm sdate" type="date" data-st="' + i + '|due" value="' + esc(s.due) + '" aria-label="Tenggat langkah ' + (i + 1) + '">' +
+        '<button class="icon-btn" type="button" data-act="st-del" data-i="' + i + '" aria-label="Hapus langkah ' + (i + 1) + '">' + icon('trash') + '</button>' +
+      '</div>').join('');
+    return dlgHead('Atur langkah', '<span class="kind k-' + kindOf(l) + '"><i></i>' + esc(l.title || '') + '</span>') +
+      '<div class="dbody">' +
+        '<p class="note" style="margin:0">Launch ' + esc(fmtY(l.date) || 'belum dijadwalkan') + '. Langkah diurutkan otomatis berdasarkan tanggal saat disimpan.</p>' +
+        '<div>' + (rows || '<p class="empty">Belum ada langkah.</p>') + '</div>' +
+        '<div class="row-wrap"><button class="link" type="button" data-act="st-add">+ Tambah langkah</button>' +
+          (isYmd(l.date) ? '<button class="link" type="button" data-act="st-tpl">Tambah dari template standar</button>' : '') + '</div>' +
+      '</div>' +
+      '<div class="df"><div class="right"><button class="btn ghost" type="button" data-act="dlg-close">Batal</button><button class="btn primary" type="button" data-act="save-steps">' + icon('check') + 'Simpan</button></div></div>';
+  }
+  function saveSteps() {
+    const list = D.data.steps
+      .map(s => ({ id: s.id || newId('s'), label: String(s.label || '').trim().slice(0, 140), due: isYmd(s.due) ? s.due : '', done: !!s.done }))
+      .filter(s => s.label)
+      .map((s, i) => ({ s, i }))
+      .sort((a, b) => (a.s.due || '9999').localeCompare(b.s.due || '9999') || a.i - b.i)
+      .map(x => x.s);
+    const lid = D.lid;
+    closeDlg();
+    mutateLaunch(lid, ['steps'], c => { c.steps = list; });
+    toast('Langkah tersimpan.');
+  }
+
+  // dialog events
+  dlg.addEventListener('input', e => {
+    if (!D) return;
+    const t = e.target;
+    const v = t.type === 'checkbox' ? t.checked : t.value;
+    if (t.dataset.f) { D.data[t.dataset.f] = v; if (t.dataset.f === 'price' || t.dataset.f === 'targetFc') renderCosts(); return; }
+    if (t.dataset.rl) { const [i, f] = t.dataset.rl.split('|'); if (D.data.recipe[+i]) { D.data.recipe[+i][f] = v; renderCosts(); } return; }
+    if (t.dataset.sop) { D.data.sop[t.dataset.sop] = v; return; }
+    if (t.dataset.st) { const [i, f] = t.dataset.st.split('|'); if (D.data.steps[+i]) D.data.steps[+i][f] = v; }
+  });
+  dlg.addEventListener('change', e => {
+    if (!D || D.type !== 'item') return;
+    const t = e.target;
+    if (t.dataset.rl && t.dataset.rl.endsWith('|name')) {
+      const i = +t.dataset.rl.split('|')[0], r = D.data.recipe[i], b = libFor(t.value);
+      if (r && b && b.unit && r.unit !== b.unit) {
+        r.unit = b.unit;
+        const sel = dlgIn.querySelector('[data-rl="' + i + '|unit"]'); if (sel) sel.value = b.unit;
+        renderCosts();
+      }
+    }
+  });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && D && D.type === 'item' && e.target.classList.contains('rl-q')) {
+      e.preventDefault();
+      D.data.recipe.push({ name: '', qty: '', unit: D.data.recipe.length ? D.data.recipe[D.data.recipe.length - 1].unit : 'g' });
+      renderDlg('.rlines .rline:last-child .rl-n');
+    }
+  });
+
+  function handleDlgClick(a) {
+    if (!D) return;
+    const act = a.dataset.act;
+    if (act === 'dlg-close') closeDlg();
+    else if (act === 'status') { D.data.status = a.dataset.v; dlgIn.querySelectorAll('[data-act="status"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === D.data.status))); }
+    else if (act === 'trial') {
+      D.data.trials = Math.max(0, num(D.data.trials) + num(a.dataset.v));
+      if (D.data.trials > 0 && D.data.status === 'ide') { D.data.status = 'trial'; dlgIn.querySelectorAll('[data-act="status"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'trial'))); }
+      const o = dlgIn.querySelector('#trial-out'); if (o) o.textContent = D.data.trials;
+    }
+    else if (act === 'rl-add') { const last = D.data.recipe[D.data.recipe.length - 1]; D.data.recipe.push({ name: '', qty: '', unit: last ? last.unit : 'g' }); renderDlg('.rlines .rline:last-child .rl-n'); }
+    else if (act === 'rl-del') { D.data.recipe.splice(+a.dataset.i, 1); renderDlg(); }
+    else if (act === 'rl-addlib') {
+      const r = D.data.recipe[+a.dataset.i];
+      if (r && String(r.name || '').trim() && !libFor(r.name)) { addBahan({ name: r.name, unit: r.unit, packSize: '', packPrice: '' }); toast('"' + r.name.trim() + '" masuk daftar bahan. Isi harganya di tab Bahan & HPP.'); }
+    }
+    else if (act === 'save-item') saveItem();
+    else if (act === 'del-item') deleteItem();
+    else if (act === 'save-launch') saveLaunch();
+    else if (act === 'del-launch') deleteLaunch();
+    else if (act === 'st-add') { D.data.steps.push({ id: newId('s'), label: '', due: '', done: false }); renderDlg('.srow:last-of-type input.inp'); }
+    else if (act === 'st-del') { D.data.steps.splice(+a.dataset.i, 1); renderDlg(); }
+    else if (act === 'st-tpl') { const l = findL(D.lid); if (l && isYmd(l.date)) { D.data.steps = D.data.steps.concat(templateSteps(l.date, D.data.steps)); renderDlg(); } }
+    else if (act === 'save-steps') saveSteps();
+  }
+
+  // ---------- page events ----------
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-act]');
+    if (!a) return;
+    if (dlg.contains(a)) { handleDlgClick(a); return; }
+    const id = a.dataset.id;
+    switch (a.dataset.act) {
+      case 'tab': S.tab = id; try { localStorage.setItem('hg-tab', id); } catch (_) {} render(); break;
+      case 'sel': S.sel = id; render(); break;
+      case 'new-launch': if (S.canWrite) openLaunch(null); break;
+      case 'edit-launch': openLaunch(id); break;
+      case 'edit-steps': openSteps(id); break;
+      case 'open-item': { const [lid, iid] = id.split('|'); openItem(lid, iid); break; }
+      case 'new-item': openItem(id, null); break;
+      case 'del-bahan': {
+        const b = S.bahan.find(x => x.id === id); if (!b || !S.db || !S.canWrite) break;
+        const used = usage(b.name);
+        if (!confirm('Hapus "' + b.name + '" dari daftar bahan?' + (used ? ' Bahan ini dipakai di ' + used + ' menu, HPP-nya jadi tidak lengkap.' : ''))) break;
+        S.bahan = S.bahan.filter(x => x.id !== id); render();
+        queueWrite('bahan:' + id, () => S.db.collection('bahan').doc(id).delete());
+        break;
+      }
+      case 'del-log': {
+        if (!S.db || !S.canWrite || !confirm('Hapus catatan ini?')) break;
+        S.log = S.log.filter(x => x.id !== id); render();
+        queueWrite('log:' + id, () => S.db.collection('log').doc(id).delete());
+        break;
+      }
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-act="open-item"]')) { e.preventDefault(); e.target.click(); }
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (dlg.contains(t)) return;
+    if (t.dataset.step) {
+      const [lid, sid] = t.dataset.step.split('|');
+      mutateLaunch(lid, ['steps'], l => { const s = steps(l).find(x => x.id === sid); if (s) s.done = t.checked; });
+      return;
+    }
+    if (t.dataset.b) {
+      const [id, f] = t.dataset.b.split('|');
+      const b = S.bahan.find(x => x.id === id); if (!b) return;
+      if (String(b[f] == null ? '' : b[f]) === String(t.value)) return;
+      updateBahan(id, f, t.value);
+      return;
+    }
+    if (t.id === 'log-filter') { S.logFilter = t.value; render(); }
+  });
+  document.addEventListener('submit', e => {
+    if (e.target.id === 'logform') {
+      e.preventDefault();
+      const ta = document.getElementById('log-t'); const text = ta.value.trim();
+      if (!text || !S.db || !S.canWrite) return;
+      const launch = document.getElementById('log-l').value;
+      ta.value = '';
+      const ref = S.db.collection('log').doc();
+      const entry = { at: new Date().toISOString(), launch, text: text.slice(0, 1200) };
+      S.log = [Object.assign({ id: ref.id }, entry)].concat(S.log); render();
+      queueWrite('log:' + ref.id, () => ref.set(entry));
+    } else if (e.target.id === 'bahan-form') {
+      e.preventDefault();
+      const name = document.getElementById('nb-name').value.trim();
+      if (!name) { toast('Isi nama bahan dulu.'); return; }
+      if (libFor(name)) { toast('"' + name + '" sudah ada di daftar.'); return; }
+      const b = { name, unit: document.getElementById('nb-unit').value, packSize: document.getElementById('nb-size').value, packPrice: document.getElementById('nb-price').value };
+      ['nb-name', 'nb-size', 'nb-price'].forEach(i => { document.getElementById(i).value = ''; });
+      addBahan(b);
+      const n = document.getElementById('nb-name'); if (n) n.focus();
+    }
+  });
+
+  // ---------- data ----------
+  render();
+  (async function init() {
+    let db = null;
+    try { db = await window.claude.use('db'); } catch (_) { db = null; }
+    if (!db) { S.failed = true; render(); return; }
+    S.db = db;
+    try {
+      const user = await window.claude.use('user');
+      if (user) { const can = await user.can('data.write'); if (can === false) S.canWrite = false; }
+    } catch (_) {}
+
+    db.collection('launches').onSnapshot(snap => {
+      S.launches = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+      S.loaded = true;
+      if (!S.sel || !findL(S.sel)) S.sel = defaultSel();
+      render();
+    }, () => { if (!S.loaded) { S.failed = true; render(); } else toast('Sinkronisasi berhenti. Muat ulang halaman untuk lanjut.'); });
+
+    db.collection('bahan').onSnapshot(snap => {
+      S.bahan = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+      if (S.loaded) render();
+      renderCosts();
+    }, () => {});
+
+    db.collection('log').orderBy('at', 'desc').limit(100).onSnapshot(snap => {
+      S.log = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+      if (S.loaded) render();
+    }, () => {});
+  })();
+})();
+</script>
+</body>
+</html>

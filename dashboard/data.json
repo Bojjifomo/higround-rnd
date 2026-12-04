@@ -1,0 +1,494 @@
+{
+  "launches": [
+    {
+      "brief": "Launch 1 Oktober.",
+      "date": "2026-10-01",
+      "items": [
+        {
+          "id": "i1",
+          "name": "Bakmie",
+          "note": "",
+          "role": "Menu",
+          "status": "final",
+          "trials": 0
+        }
+      ],
+      "kind": "food",
+      "order": 1,
+      "steps": [
+        {
+          "done": true,
+          "due": "2026-10-01",
+          "id": "b1",
+          "label": "Konfirmasi launch 1 Okt sudah jalan"
+        },
+        {
+          "done": true,
+          "due": "2026-10-10",
+          "id": "b2",
+          "label": "Kumpulin feedback: rasa, porsi, harga"
+        },
+        {
+          "done": true,
+          "due": "2026-10-12",
+          "id": "b3",
+          "label": "Cek HPP aktual vs rencana"
+        },
+        {
+          "done": true,
+          "due": "2026-10-14",
+          "id": "b4",
+          "label": "Rekap penjualan harian minggu 1 sampai 2"
+        },
+        {
+          "done": true,
+          "due": "2026-10-15",
+          "id": "b5",
+          "label": "Revisi resep atau SOP kalau perlu"
+        }
+      ],
+      "title": "Bakmie",
+      "id": "bakmie"
+    },
+    {
+      "brief": "Tea based (main tea dari Oza), matcha based, coffee based (light coffee).\nLineup 3 minuman selalu rotate tiap 3 bulan.",
+      "date": "2026-11-01",
+      "items": [
+        {
+          "id": "i1",
+          "name": "",
+          "note": "",
+          "role": "Tea based, main tea Oza",
+          "status": "ide",
+          "trials": 0
+        },
+        {
+          "id": "i2",
+          "name": "",
+          "note": "",
+          "role": "Matcha based",
+          "status": "ide",
+          "trials": 0
+        },
+        {
+          "id": "i3",
+          "name": "Higround Double Iced Shaken",
+          "note": "",
+          "price": "",
+          "recipe": [
+            {
+              "name": "Gula aren",
+              "qty": 15,
+              "unit": "ml"
+            },
+            {
+              "name": "Garam",
+              "qty": 1,
+              "unit": "pinch"
+            },
+            {
+              "name": "Espresso",
+              "qty": 55,
+              "unit": "ml"
+            },
+            {
+              "name": "Fresh milk",
+              "qty": 100,
+              "unit": "ml"
+            },
+            {
+              "name": "Evaporasi",
+              "qty": 35,
+              "unit": "ml"
+            },
+            {
+              "name": "Creamer",
+              "qty": 10,
+              "unit": "ml"
+            }
+          ],
+          "role": "Coffee based, light coffee",
+          "sop": {},
+          "status": "final",
+          "targetFc": 30,
+          "trials": 1
+        }
+      ],
+      "kind": "drink",
+      "order": 4,
+      "rotateMonths": 3,
+      "steps": [
+        {
+          "done": false,
+          "due": "2026-10-10",
+          "id": "v1",
+          "label": "Pilih main tea dari Oza, grade matcha, dan beans light coffee"
+        },
+        {
+          "done": false,
+          "due": "2026-10-13",
+          "id": "v2",
+          "label": "Konsep 3 minuman sebagai satu lineup (profil rasa, harga, visual)"
+        },
+        {
+          "done": false,
+          "due": "2026-10-17",
+          "id": "v3",
+          "label": "Trial round 1"
+        },
+        {
+          "done": false,
+          "due": "2026-10-21",
+          "id": "v4",
+          "label": "Trial round 2 + kalibrasi rasio"
+        },
+        {
+          "done": false,
+          "due": "2026-10-22",
+          "id": "v5",
+          "label": "Hitung HPP dan harga"
+        },
+        {
+          "done": false,
+          "due": "2026-10-24",
+          "id": "v6",
+          "label": "Tasting dan kunci resep"
+        },
+        {
+          "done": false,
+          "due": "2026-10-26",
+          "id": "v7",
+          "label": "Recipe card + SOP bar"
+        },
+        {
+          "done": false,
+          "due": "2026-10-28",
+          "id": "v8",
+          "label": "Foto + konten"
+        },
+        {
+          "done": false,
+          "due": "2026-10-30",
+          "id": "v9",
+          "label": "Training barista"
+        },
+        {
+          "done": false,
+          "due": "2026-11-01",
+          "id": "v10",
+          "label": "Launch"
+        }
+      ],
+      "title": "3 Minuman R&D",
+      "id": "bev-nov"
+    },
+    {
+      "brief": "Launch 15 Oktober.\n2 varian: matcha dengan foam pink, kopi dengan foam putih.\nTampilan: foam numpuk tinggi di atas bibir gelas, sprinkles warna-warni, lilin ulang tahun. Referensi kopi: cup dihias stiker permata.",
+      "date": "2026-10-15",
+      "items": [
+        {
+          "id": "i1",
+          "name": "Birthday Matcha",
+          "note": "Matcha + foam pink, sprinkles, lilin.",
+          "role": "Birthday drink, matcha + foam pink",
+          "status": "ide",
+          "trials": 0
+        },
+        {
+          "id": "i2",
+          "name": "Birthday Coffee",
+          "note": "Kopi + foam putih, sprinkles, lilin, cup dihias stiker permata.",
+          "role": "Birthday drink, kopi + foam putih",
+          "status": "ide",
+          "trials": 0
+        }
+      ],
+      "kind": "drink",
+      "order": 2,
+      "steps": [
+        {
+          "done": false,
+          "due": "2026-10-08",
+          "id": "d1",
+          "label": "Kunci konsep: apa yang bikin ini 'birthday', berapa varian, cara jualnya"
+        },
+        {
+          "done": false,
+          "due": "2026-10-09",
+          "id": "d2",
+          "label": "Sourcing bahan, topping, garnish, kemasan"
+        },
+        {
+          "done": false,
+          "due": "2026-10-11",
+          "id": "d3",
+          "label": "Trial resep v1 sampai v3"
+        },
+        {
+          "done": false,
+          "due": "2026-10-11",
+          "id": "d4",
+          "label": "Hitung HPP dan tentukan harga"
+        },
+        {
+          "done": false,
+          "due": "2026-10-12",
+          "id": "d5",
+          "label": "Tasting dan kunci resep"
+        },
+        {
+          "done": false,
+          "due": "2026-10-12",
+          "id": "d6",
+          "label": "Recipe card + SOP bar (bisa dikerjakan 1 orang)"
+        },
+        {
+          "done": false,
+          "due": "2026-10-13",
+          "id": "d7",
+          "label": "Foto produk + konten pengumuman"
+        },
+        {
+          "done": false,
+          "due": "2026-10-14",
+          "id": "d8",
+          "label": "Training barista + input ke POS"
+        },
+        {
+          "done": false,
+          "due": "2026-10-15",
+          "id": "d9",
+          "label": "Launch"
+        },
+        {
+          "done": false,
+          "due": "2026-10-29",
+          "id": "d10",
+          "label": "Review penjualan 2 minggu"
+        }
+      ],
+      "title": "Birthday Drinks",
+      "id": "birthday-drinks"
+    },
+    {
+      "brief": "Maksimalin chicken luncheon (jadiin nugget?).\nCoba maksimalkan mushroom dan mozzarella (tidak harus bersamaan, bisa jadi 2 menu berbeda).\nTarget 1: anak. Target 2: remaja.\nContoh: Mac & Cheese & Chicken Mushroom.",
+      "date": "2026-11-01",
+      "items": [
+        {
+          "id": "i1",
+          "name": "",
+          "note": "",
+          "role": "Makanan berat, target anak",
+          "status": "ide",
+          "trials": 0
+        },
+        {
+          "id": "i2",
+          "name": "",
+          "note": "",
+          "role": "Makanan berat, target remaja",
+          "status": "ide",
+          "trials": 0
+        },
+        {
+          "id": "i3",
+          "name": "Chicken Nugget",
+          "note": "Resep berdiri sendiri (tidak lagi dari base luncheon, tanpa smoke liquid). Trial 2: rasa sudah gurih tapi agak asin, isian masih basah, lapisan seperti sempol. Target: lapisan tepung tipis seperti referensi. Resep v6 (garam turun, dikukus dulu, batter tipis) ada di log 15 Okt. Porsi 5 pcs.",
+          "role": "Snack, chicken nugget",
+          "status": "trial",
+          "trials": 2
+        }
+      ],
+      "kind": "food",
+      "order": 3,
+      "steps": [
+        {
+          "done": false,
+          "due": "2026-10-10",
+          "id": "f1",
+          "label": "Brainstorm dan shortlist konsep (anak, remaja, snack luncheon)"
+        },
+        {
+          "done": false,
+          "due": "2026-10-11",
+          "id": "f2",
+          "label": "Cek kelayakan alat dapur dan alur kerja 1 orang"
+        },
+        {
+          "done": false,
+          "due": "2026-10-13",
+          "id": "f3",
+          "label": "Sourcing: chicken luncheon, mozzarella, jamur, kemasan"
+        },
+        {
+          "done": false,
+          "due": "2026-10-17",
+          "id": "f4",
+          "label": "Trial round 1 semua kandidat"
+        },
+        {
+          "done": false,
+          "due": "2026-10-21",
+          "id": "f5",
+          "label": "Trial round 2 + revisi"
+        },
+        {
+          "done": false,
+          "due": "2026-10-22",
+          "id": "f6",
+          "label": "Hitung HPP dan harga jual"
+        },
+        {
+          "done": false,
+          "due": "2026-10-24",
+          "id": "f7",
+          "label": "Tasting panel, idealnya anak dan remaja beneran"
+        },
+        {
+          "done": false,
+          "due": "2026-10-26",
+          "id": "f8",
+          "label": "Kunci resep: recipe card, SOP, prep list"
+        },
+        {
+          "done": false,
+          "due": "2026-10-28",
+          "id": "f9",
+          "label": "Foto menu + copy + konten"
+        },
+        {
+          "done": false,
+          "due": "2026-10-30",
+          "id": "f10",
+          "label": "Training staff + dry run jam ramai"
+        },
+        {
+          "done": false,
+          "due": "2026-11-01",
+          "id": "f11",
+          "label": "Launch"
+        }
+      ],
+      "title": "2 Makanan Berat + 1 Snack",
+      "id": "food-nov"
+    }
+  ],
+  "bahan": [
+    {
+      "name": "Creamer",
+      "packPrice": "",
+      "packSize": "",
+      "unit": "ml",
+      "id": "b-creamer"
+    },
+    {
+      "name": "Espresso",
+      "packPrice": "",
+      "packSize": "",
+      "unit": "ml",
+      "id": "b-espresso"
+    },
+    {
+      "name": "Evaporasi",
+      "packPrice": "",
+      "packSize": "",
+      "unit": "ml",
+      "id": "b-evaporasi"
+    },
+    {
+      "name": "Fresh milk",
+      "packPrice": "",
+      "packSize": "",
+      "unit": "ml",
+      "id": "b-fresh-milk"
+    },
+    {
+      "name": "Garam",
+      "packPrice": "",
+      "packSize": "",
+      "unit": "g",
+      "id": "b-garam"
+    },
+    {
+      "name": "Gula aren",
+      "packPrice": "",
+      "packSize": "",
+      "unit": "ml",
+      "id": "b-gula-aren"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-10-07T12:00:00.000Z",
+      "launch": "bev-nov",
+      "text": "Higround Double Iced Shaken, resep jadi:\n15 ml gula aren\n1 pinch garam\n55 ml espresso\n100 ml fresh milk\n35 ml evaporasi\n10 ml creamer",
+      "id": "2026-10-07-double-iced-shaken"
+    },
+    {
+      "at": "2026-10-08T08:08:00.000Z",
+      "launch": "birthday-drinks",
+      "text": "Trial foam 1: whipped cream dikocok pakai frother.\nHasil: kurang stiff, belum kuat nahan lilin.",
+      "id": "2026-10-08-birthday-foam-trial1"
+    },
+    {
+      "at": "2026-10-08T07:05:00.000Z",
+      "launch": "birthday-drinks",
+      "text": "Konsep tampilan dikunci: 2 varian.\nMatcha + foam pink, kopi + foam putih. Foam numpuk di atas gelas, sprinkles, lilin. Cup kopi dihias stiker permata.",
+      "id": "2026-10-08-birthday-konsep"
+    },
+    {
+      "at": "2026-10-12T10:22:00.000Z",
+      "launch": "food-nov",
+      "text": "Snack diputusin: Chicken Nugget, dibikin dari base chicken luncheon (2 flow dari 1 adonan).\nDraft resep v1 udah ada, siap trial round 1.",
+      "id": "2026-10-12-snack-nugget"
+    },
+    {
+      "at": "2026-10-13T10:56:00.000Z",
+      "launch": "food-nov",
+      "text": "Resep Chicken Nugget v1 (versi panggang), per 250 g ayam:\nBase: ayam 250 g, garam 3 g, penguat rasa 7,5 g.\nAdonan: telur 25 g, tapioka 20 g, panko halus 10 g, susu dingin 25 ml, bawang putih bubuk 2,5 g, lada putih 1/4 sdt.\nSlab 1,5 cm di loyang ±15x15 cm, tutup foil, 170°C 20-25 menit. Chiller 2 jam, potong 4x3 cm.\nPelapis: terigu 25 g, telur 75 g + susu 1 sdm, panko 65 g disangrai dengan butter 8 g.\nBekukan. Per order: 200°C 12-15 menit dari beku.\nHasil ±15 pcs = 3 porsi isi 5.",
+      "id": "2026-10-13-nugget-resep-v1"
+    },
+    {
+      "at": "2026-10-13T11:26:00.000Z",
+      "launch": "food-nov",
+      "text": "Resep Chicken Nugget v2 (versi panggang), per 250 g ayam giling:\nBase: ayam 250 g, garam 3 g, penguat rasa 7,5 g.\nAdonan: susu bubuk full cream 10 g, telur 25 g, tapioka 20 g, panko halus 10 g, susu dingin 25 ml, butter/margarin 15 g (kalau ayam dada), gula 2 g, bawang putih bubuk 2,5 g, lada putih 1/4 sdt, pala sejumput.\nCicip 1 sdt adonan dulu sebelum dipanggang.\nSlab 1,5 cm di loyang ±15x15 cm, tutup foil, 170°C 20-25 menit. Chiller 2 jam, potong 4x3 cm.\nPelapis: terigu 25 g, telur 75 g + susu 1 sdm, panko 65 g disangrai dengan butter 8 g.\nBekukan. Per order: 200°C 12-15 menit dari beku.\nHasil ±15-16 pcs = 3 porsi isi 5.",
+      "id": "2026-10-13-nugget-resep-v2"
+    },
+    {
+      "at": "2026-10-13T13:59:00.000Z",
+      "launch": "food-nov",
+      "text": "Resep Chicken Nugget v3 (slab dipanggang, akhirnya digoreng), per 250 g ayam giling:\nBase: ayam 250 g, garam 3 g, penguat rasa 7,5 g.\nAdonan: panko halus 10 g direndam susu dingin 25 ml 5 menit, susu bubuk full cream 10 g, telur 25 g, tapioka 20 g, butter/margarin 15 g (kalau ayam dada), gula 2 g, bawang putih bubuk 2,5 g, lada putih 1/4 sdt, pala sejumput.\nCicip 1 sdt adonan dulu.\nSlab 1,5 cm di loyang ±15x15 cm, tutup foil, 170°C 20-25 menit. Chiller 2 jam, potong 4x3 cm.\nPelapis: terigu 25 g, telur 75 g + susu 1 sdm, panko kasar 65 g (tidak disangrai).\nBekukan. Per order: goreng dari beku 170°C 3-4 menit, jangan dicairkan.\nHasil ±15-16 pcs = 3 porsi isi 5.",
+      "id": "2026-10-13-nugget-resep-v3"
+    },
+    {
+      "at": "2026-10-13T14:59:00.000Z",
+      "launch": "food-nov",
+      "text": "Resep Chicken Nugget v4 (pasta + batter, goreng 2x), per 250 g ayam giling:\nBase: ayam 250 g, garam 3 g, penguat rasa 7,5 g.\nPasta (chopper atau uleni 5-10 menit): es serut 15 g, putih telur 20 g, minyak 10 g (kalau full dada), lalu susu bubuk 10 g, tapioka 20 g, kaldu ayam bubuk 3 g, bawang putih bubuk 4 g, bawang bombay bubuk 2 g, gula 2 g, lada putih 1/4 sdt, pala sejumput.\nCicip 1 sdt. Chiller 30 menit. Bentuk 20 g, tebal 1,2 cm. Freezer 45-60 menit.\nBalur kering: terigu 25 g.\nBatter: terigu 50 g, maizena 15 g, baking powder 1/2 sdt, garam 1 g, kaldu bubuk 1 g, bawang putih bubuk 1 g, paprika 1/4 sdt, air soda dingin 85 ml.\nGoreng 1: 160°C 4-5 menit sampai matang. Dinginkan, bekukan.\nPer order: goreng dari beku 175°C 2-3 menit.\nHasil ±15 pcs = 3 porsi isi 5.",
+      "id": "2026-10-13-nugget-resep-v4"
+    },
+    {
+      "at": "2026-10-13T14:58:00.000Z",
+      "launch": "food-nov",
+      "text": "Trial 1 Chicken Nugget (resep v3, panir):\n- Oven kurang panas\n- Rasa kurang gurih\n- Adonan ayam basah, tidak menyatu, tidak mengikat\n- Mau tekstur luar seperti nugget fast food (batter), tanpa panir",
+      "id": "2026-10-13-nugget-trial1-eval"
+    },
+    {
+      "at": "2026-10-15T07:01:00.000Z",
+      "launch": "food-nov",
+      "text": "Resep Chicken Nugget v5, perubahan dari v4:\n- Air soda batter 85 ml jadi 65 ml. Batter kental seperti yogurt, menyelimuti sendok dan tidak tembus pandang. Masih encer: tambah 1 sdm terigu.\n- Bentuk nugget dihaluskan, tanpa pinggir sobek atau runcing.\n- Balur kering rata, ketuk sisa tepung, celup batter, tiriskan 2-3 detik saja.\n- Goreng 1 di 170°C (sebelumnya 160°C), keranjang direndam di minyak dulu, nugget dicelup setengah 3-5 detik baru dilepas, maks 5-6 pcs per batch, ±4 menit.\n- Per order tetap 175°C 2-3 menit dari beku.",
+      "id": "2026-10-15-nugget-resep-v5"
+    },
+    {
+      "at": "2026-10-15T08:00:00.000Z",
+      "launch": "food-nov",
+      "text": "Resep Chicken Nugget v6 (berdiri sendiri), per 250 g ayam giling:\nPasta (chopper): ayam 250 g, garam 2 g, penguat rasa 5 g, kaldu ayam bubuk 3 g, es serut 10 g, lalu putih telur 15 g, minyak 10 g (kalau full dada), susu bubuk 10 g, tapioka 25 g, bawang putih bubuk 4 g, bawang bombay bubuk 2 g, gula 2 g, lada putih 1/4 sdt, pala sejumput.\nCicip 1 sdt. Chiller 30 menit. Bentuk 20 g, tebal 1,2 cm.\nKukus 12-15 menit sampai padat. Angin-anginkan, chiller min 1 jam.\nBalur kering: maizena 20 g setipis debu.\nBatter: terigu 45 g, maizena 20 g, baking powder 1/4 sdt, garam 0,5 g, kaldu 1 g, bawang putih bubuk 1 g, paprika 1/4 sdt, air soda 75 ml. Kekentalan krim kental. Tiriskan 5-8 detik.\nGoreng 1: 175°C 2-3 menit. Dinginkan, bekukan.\nPer order: goreng dari beku 175°C 2-3 menit.\nHasil ±15 pcs = 3 porsi isi 5.",
+      "id": "2026-10-15-nugget-resep-v6"
+    },
+    {
+      "at": "2026-10-15T07:00:00.000Z",
+      "launch": "food-nov",
+      "text": "Trial 2 Chicken Nugget (resep v4, batter):\n- Rasa sudah lebih gurih, tapi agak asin dan perlu diturunkan\n- Tekstur isian masih basah\n- Lapisan jadi seperti sempol: batter tipis dan berenda di pinggir, ada bagian daging terbuka yang gosong, ada bekas jaring keranjang di permukaan\n- Mau lapisan tepung tipis dan rata seperti referensi\n- Resep nugget tidak mau lagi pakai base luncheon / smoke liquid",
+      "id": "2026-10-15-nugget-trial2-eval"
+    }
+  ]
+}

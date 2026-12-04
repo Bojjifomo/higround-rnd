@@ -1,0 +1,72 @@
+waktu,launch_id,catatan
+2026-10-07T12:00:00.000Z,bev-nov,"Higround Double Iced Shaken, resep jadi:
+15 ml gula aren
+1 pinch garam
+55 ml espresso
+100 ml fresh milk
+35 ml evaporasi
+10 ml creamer"
+2026-10-08T07:05:00.000Z,birthday-drinks,"Konsep tampilan dikunci: 2 varian.
+Matcha + foam pink, kopi + foam putih. Foam numpuk di atas gelas, sprinkles, lilin. Cup kopi dihias stiker permata."
+2026-10-08T08:08:00.000Z,birthday-drinks,"Trial foam 1: whipped cream dikocok pakai frother.
+Hasil: kurang stiff, belum kuat nahan lilin."
+2026-10-12T10:22:00.000Z,food-nov,"Snack diputusin: Chicken Nugget, dibikin dari base chicken luncheon (2 flow dari 1 adonan).
+Draft resep v1 udah ada, siap trial round 1."
+2026-10-13T10:56:00.000Z,food-nov,"Resep Chicken Nugget v1 (versi panggang), per 250 g ayam:
+Base: ayam 250 g, garam 3 g, penguat rasa 7,5 g.
+Adonan: telur 25 g, tapioka 20 g, panko halus 10 g, susu dingin 25 ml, bawang putih bubuk 2,5 g, lada putih 1/4 sdt.
+Slab 1,5 cm di loyang ±15x15 cm, tutup foil, 170°C 20-25 menit. Chiller 2 jam, potong 4x3 cm.
+Pelapis: terigu 25 g, telur 75 g + susu 1 sdm, panko 65 g disangrai dengan butter 8 g.
+Bekukan. Per order: 200°C 12-15 menit dari beku.
+Hasil ±15 pcs = 3 porsi isi 5."
+2026-10-13T11:26:00.000Z,food-nov,"Resep Chicken Nugget v2 (versi panggang), per 250 g ayam giling:
+Base: ayam 250 g, garam 3 g, penguat rasa 7,5 g.
+Adonan: susu bubuk full cream 10 g, telur 25 g, tapioka 20 g, panko halus 10 g, susu dingin 25 ml, butter/margarin 15 g (kalau ayam dada), gula 2 g, bawang putih bubuk 2,5 g, lada putih 1/4 sdt, pala sejumput.
+Cicip 1 sdt adonan dulu sebelum dipanggang.
+Slab 1,5 cm di loyang ±15x15 cm, tutup foil, 170°C 20-25 menit. Chiller 2 jam, potong 4x3 cm.
+Pelapis: terigu 25 g, telur 75 g + susu 1 sdm, panko 65 g disangrai dengan butter 8 g.
+Bekukan. Per order: 200°C 12-15 menit dari beku.
+Hasil ±15-16 pcs = 3 porsi isi 5."
+2026-10-13T13:59:00.000Z,food-nov,"Resep Chicken Nugget v3 (slab dipanggang, akhirnya digoreng), per 250 g ayam giling:
+Base: ayam 250 g, garam 3 g, penguat rasa 7,5 g.
+Adonan: panko halus 10 g direndam susu dingin 25 ml 5 menit, susu bubuk full cream 10 g, telur 25 g, tapioka 20 g, butter/margarin 15 g (kalau ayam dada), gula 2 g, bawang putih bubuk 2,5 g, lada putih 1/4 sdt, pala sejumput.
+Cicip 1 sdt adonan dulu.
+Slab 1,5 cm di loyang ±15x15 cm, tutup foil, 170°C 20-25 menit. Chiller 2 jam, potong 4x3 cm.
+Pelapis: terigu 25 g, telur 75 g + susu 1 sdm, panko kasar 65 g (tidak disangrai).
+Bekukan. Per order: goreng dari beku 170°C 3-4 menit, jangan dicairkan.
+Hasil ±15-16 pcs = 3 porsi isi 5."
+2026-10-13T14:58:00.000Z,food-nov,"Trial 1 Chicken Nugget (resep v3, panir):
+- Oven kurang panas
+- Rasa kurang gurih
+- Adonan ayam basah, tidak menyatu, tidak mengikat
+- Mau tekstur luar seperti nugget fast food (batter), tanpa panir"
+2026-10-13T14:59:00.000Z,food-nov,"Resep Chicken Nugget v4 (pasta + batter, goreng 2x), per 250 g ayam giling:
+Base: ayam 250 g, garam 3 g, penguat rasa 7,5 g.
+Pasta (chopper atau uleni 5-10 menit): es serut 15 g, putih telur 20 g, minyak 10 g (kalau full dada), lalu susu bubuk 10 g, tapioka 20 g, kaldu ayam bubuk 3 g, bawang putih bubuk 4 g, bawang bombay bubuk 2 g, gula 2 g, lada putih 1/4 sdt, pala sejumput.
+Cicip 1 sdt. Chiller 30 menit. Bentuk 20 g, tebal 1,2 cm. Freezer 45-60 menit.
+Balur kering: terigu 25 g.
+Batter: terigu 50 g, maizena 15 g, baking powder 1/2 sdt, garam 1 g, kaldu bubuk 1 g, bawang putih bubuk 1 g, paprika 1/4 sdt, air soda dingin 85 ml.
+Goreng 1: 160°C 4-5 menit sampai matang. Dinginkan, bekukan.
+Per order: goreng dari beku 175°C 2-3 menit.
+Hasil ±15 pcs = 3 porsi isi 5."
+2026-10-15T07:00:00.000Z,food-nov,"Trial 2 Chicken Nugget (resep v4, batter):
+- Rasa sudah lebih gurih, tapi agak asin dan perlu diturunkan
+- Tekstur isian masih basah
+- Lapisan jadi seperti sempol: batter tipis dan berenda di pinggir, ada bagian daging terbuka yang gosong, ada bekas jaring keranjang di permukaan
+- Mau lapisan tepung tipis dan rata seperti referensi
+- Resep nugget tidak mau lagi pakai base luncheon / smoke liquid"
+2026-10-15T07:01:00.000Z,food-nov,"Resep Chicken Nugget v5, perubahan dari v4:
+- Air soda batter 85 ml jadi 65 ml. Batter kental seperti yogurt, menyelimuti sendok dan tidak tembus pandang. Masih encer: tambah 1 sdm terigu.
+- Bentuk nugget dihaluskan, tanpa pinggir sobek atau runcing.
+- Balur kering rata, ketuk sisa tepung, celup batter, tiriskan 2-3 detik saja.
+- Goreng 1 di 170°C (sebelumnya 160°C), keranjang direndam di minyak dulu, nugget dicelup setengah 3-5 detik baru dilepas, maks 5-6 pcs per batch, ±4 menit.
+- Per order tetap 175°C 2-3 menit dari beku."
+2026-10-15T08:00:00.000Z,food-nov,"Resep Chicken Nugget v6 (berdiri sendiri), per 250 g ayam giling:
+Pasta (chopper): ayam 250 g, garam 2 g, penguat rasa 5 g, kaldu ayam bubuk 3 g, es serut 10 g, lalu putih telur 15 g, minyak 10 g (kalau full dada), susu bubuk 10 g, tapioka 25 g, bawang putih bubuk 4 g, bawang bombay bubuk 2 g, gula 2 g, lada putih 1/4 sdt, pala sejumput.
+Cicip 1 sdt. Chiller 30 menit. Bentuk 20 g, tebal 1,2 cm.
+Kukus 12-15 menit sampai padat. Angin-anginkan, chiller min 1 jam.
+Balur kering: maizena 20 g setipis debu.
+Batter: terigu 45 g, maizena 20 g, baking powder 1/4 sdt, garam 0,5 g, kaldu 1 g, bawang putih bubuk 1 g, paprika 1/4 sdt, air soda 75 ml. Kekentalan krim kental. Tiriskan 5-8 detik.
+Goreng 1: 175°C 2-3 menit. Dinginkan, bekukan.
+Per order: goreng dari beku 175°C 2-3 menit.
+Hasil ±15 pcs = 3 porsi isi 5."

@@ -1,0 +1,303 @@
+# Database bahan baku Higround
+
+Dari Andreas, 24 Okt 2026. Prioritaskan bahan yang sudah ada; boleh usul bahan baru (tandai **[BARU]** + perkiraan harga & tempat beli). Semua fleksibel.
+
+Saus/komponen in-house yang bisa dipakai ulang: Creamy Mushroom Sauce, Higround Cheese Sauce, Alfredo Sauce, Marinara, Demiglace, Nanban Sauce, Honey Glaze, Curry Sauce, Smoked Honey Garlic, Gochujang Glazing, Coffee BBQ, Garlic Bread Sauce, Tuna/Egg Mayo, Vanilla Tea Water, Basil Water, Chamomile Tea Water, Honey Berry Sweet Water, Homemade Oatmilk.
+
+## Bahan baku minuman (107)
+
+- Single Espresso Shot (Bold)
+- Single Espresso Shot (Fruity)
+- Double Ristretto Shot (Bold)
+- Double Ristretto Shot (Fruity)
+- Air
+- Filtered Beans
+- Paper Filter
+- Ice Cream
+- Es Batu
+- Creamer
+- Gula
+- Susu Evaporate
+- Chocolate Powder
+- Matcha Powder
+- Peppermint
+- English Breakfast
+- Chamomile
+- Cold Be Gone
+- Honey Berry Sweet
+- Rise and Shine
+- Mint Ice Cream
+- Dark Opium
+- Scarlett
+- Grandma's Favourite
+- Tropical Blue
+- Air Mineral
+- Organic Tea 1
+- Organic Tea 2
+- Organic Tea 3
+- Organic Tea 4
+- Pisang Ambon
+- Lemon Squeeze
+- Pinapple Tepache
+- Honey Berry Sweet Water
+- Butterscotch Syrup
+- Fresh Milk (Diamond)
+- Fresh Milk (Kin)
+- Gula Aren
+- Coconut Syrup
+- Bittersweet Syrup
+- Passionfruit Syrup
+- Cold Brew
+- Mojito Syrup
+- Tonic Water
+- Madu
+- Rosemary
+- Rose Syrup
+- Dried Orange
+- Dried Pinapple
+- Cinnamon
+- Cinnamon Powder
+- Mint Leaves
+- Bunga Lawang
+- Dried Rose
+- Daun Basil
+- Basil Water
+- Cream
+- Banana Powder
+- Salted Caramel
+- Salt
+- Saltine
+- Lychee Syrup
+- Sappan Wood
+- Cranberry Juice
+- Vanlla Tea
+- Vanilla Tea Water
+- Kiwi Syrup
+- Chamomile Tea Water
+- Lemon Bitter Water
+- Bunga Putih
+- Ice Cream Vanilla
+- Kahlua Syrup
+- Melts Chocolate Bites
+- Nutrijel Plain
+- Kara Bubuk
+- Daun Pandan
+- Keju Serbaguna
+- Nata De Coco
+- Pasta Pandan
+- Agar-Agar
+- Susu Kental Manis
+- Orgeat Syrup
+- Simple Syrup
+- Hazelnut Chocolate
+- Strawberry Jam
+- Choco Chips
+- Creme Brulee Syrup
+- Potongan Nanas
+- Sakura Syrup
+- Soda Refill
+- Soda Floral Water
+- Gelato Cheese Cake
+- Gelato Topping
+- Gelato Cup
+- Gelato Sticker
+- Sendok Gelato
+- Potongan Kulit Jeruk
+- Soda Water
+- Orange Juice
+- Pala Parut
+- Cup Takeaway
+- Glucose Syrup
+- Canola Oil
+- Xanthan Gum
+- Soda Kue
+- Vanilla Extract
+- Homemade Oatmilk
+
+## Bahan baku makanan (185)
+
+- Saus Mayonnaise 1kg (Gourmet)
+- Bawang Putih
+- Garam
+- Lada
+- Saus Tomat
+- Smoke Liquid
+- Saus Sambal
+- Paprika Powder
+- Cuka Masak
+- Gochujang Paste
+- Soy Sauce (Kikkoman)
+- Mirin
+- Gula
+- Coffee Essence
+- Mustard (Maestro)
+- Kecap Inggris (Harum Sedap)
+- Bawang Bombai
+- Jamur Champignon
+- Penyedap rasa ayam
+- Tepung Terigu
+- Oregano
+- Daging Giling
+- Tepung Roti (komachi)
+- Telur
+- Plastic Cup Lid
+- Garlic Powder
+- Tepung bumbu ayam goreng
+- Daging Paha Ayam
+- Beras
+- Pisang
+- Kulit Lumpia
+- Tepung Pisang Goreng (sasa 250gr)
+- Bun
+- Selada
+- Keju Red Cheddar
+- Kimchi
+- Wijen Panggang
+- Pickles
+- Rasberry jam
+- Peanut Butter
+- Keju Mozzarella
+- Tomato paste
+- Roasted Garlic Aioli
+- Saus Smoked Tomato
+- Beef Patty
+- Gochujang Glazing
+- Smoked Paprika Mayo
+- Kentang Goreng
+- Coffee BBQ
+- Creamy Mushroom Sauce
+- Butter (Dairy Gold)
+- Buttered rice
+- Chicken luncheon
+- Marinara sauce
+- Pisang Pontianak
+- Lemak Sapi
+- Bawang Bombay
+- Penguat Rasa
+- French Fries
+- Demiglace Sauce
+- Air Jeruk Medan
+- Grenandine Syrup
+- Demiglace
+- Parsley Bubuk
+- Saus Sambal Kalimantan
+- Tepung Roti
+- Garam Masala
+- Indian Curry
+- Kentang
+- Tomat
+- Japanese Curry Block
+- Penyedap Rasa Sapi
+- Penyedap Rasa Sasa
+- Japanese Curry
+- Tutup Cup Lid
+- Sedotan
+- Cup Hot
+- Tutup Cup Hot
+- Wrap Burger
+- Kantong Kertas Kentang
+- Papper Bag Burger
+- ThinWall
+- Alumunium Rice
+- Tutup Alumunium Rice
+- MARINATED CHICKEN
+- Sweet Potato
+- Singkong
+- Botol 1L
+- HONEY GLAZE SAUCE
+- Botol 500Ml
+- CURRY SAUCE
+- Sayap Ayam
+- Minyak Wijen
+- Salsa Dip
+- Chipotle
+- Chipotle Sauce
+- Mustard Garlic
+- Bawang Merah
+- Cabe Rawit Merah
+- Cabe Merah Keriting
+- Cabe Rawit Hijau
+- Daun Jeruk
+- Sereh
+- Coconut Oil
+- Nasi Putih
+- Sambal Matah
+- Hoisin Sauce Lee Kum Kee
+- Hoisin Sauce
+- Salsa Mayo
+- Tortilla
+- Jalapeno Pickle
+- Kewpie Cooking Sauce Cheese Mayo
+- Kikkoman Soy Shoyu Sauce
+- Smoked Beef Bacon
+- Margarin
+- Slice Beef
+- Garlic Bread Sauce
+- Onion Ring
+- Higround Cheese Sauce
+- Nanban Sauce
+- Kewpie Mayonaisse
+- Shoyu Dipping Sauce
+- Buffalo Sauce
+- Cooking Cream
+- Ketumbar
+- Ayam Ketumbar
+- Sambal Bawang
+- Shredded Onion
+- Cayenne Pepper
+- Sriracha
+- Smoked Honey Garlic
+- Chicken Nanban
+- Daun Bawang
+- Biscuit Powder
+- Regal Garnish
+- Whipped Cream
+- Marshmallow Syrup
+- Cotton Candy Syrup
+- Marshmallow Garnish
+- In N Out Sauce
+- Smoke Beef
+- Milk Powder
+- Bearnaisse Sauce
+- Alfredo Sauce
+- Soda Refill
+- Soda Floral Water
+- Sosis Sapi
+- Saus Tartar
+- Adonan Ayam Ketumbar
+- Ceremonial Matcha
+- Skippy
+- Yuzu
+- Oat Milk
+- Frozen Banana
+- Frozen Mango
+- Rolled Oats
+- Apple Juice
+- Frozen Strawberry
+- Frozen Blueberry
+- Kulit Ayam
+- Chicken Stock Yays
+- Saus Tiram
+- Kecap Manis
+- Rice Vinegar
+- Bubuk Lima Rempah
+- Bubuk Angkak
+- Bubuk Maizena
+- Bubuk Cabai
+- Minyak Kulit Ayam
+- Minyak Bawang
+- Chili Oil
+- Saus Mie
+- Mie
+- Ayam Charsiu
+- Kulit Goreng
+- Caisim Rebus
+- Roti Tawar
+- Packaging Sandwich
+- Tuna Kaleng
+- Tuna Mayo Sauce
+- Egg Mayo Sauce
+- Five Spiced Powder
+- Bumbu Angkak
+- Bun Slider
+- Apple Vinegar

@@ -1,0 +1,10 @@
+launch,menu,peran,status,jumlah_trial,harga_jual,catatan,resep
+Bakmie,Bakmie,Menu,final,0,,,
+Birthday Drinks,Birthday Matcha,"Birthday drink, matcha + foam pink",ide,0,,"Matcha + foam pink, sprinkles, lilin.",
+Birthday Drinks,Birthday Coffee,"Birthday drink, kopi + foam putih",ide,0,,"Kopi + foam putih, sprinkles, lilin, cup dihias stiker permata.",
+3 Minuman R&D,,"Tea based, main tea Oza",ide,0,,,
+3 Minuman R&D,,Matcha based,ide,0,,,
+3 Minuman R&D,Higround Double Iced Shaken,"Coffee based, light coffee",final,1,,,Gula aren 15ml; Garam 1pinch; Espresso 55ml; Fresh milk 100ml; Evaporasi 35ml; Creamer 10ml
+2 Makanan Berat + 1 Snack,,"Makanan berat, target anak",ide,0,,,
+2 Makanan Berat + 1 Snack,,"Makanan berat, target remaja",ide,0,,,
+2 Makanan Berat + 1 Snack,Chicken Nugget,"Snack, chicken nugget",trial,2,,"Resep berdiri sendiri (tidak lagi dari base luncheon, tanpa smoke liquid). Trial 2: rasa sudah gurih tapi agak asin, isian masih basah, lapisan seperti sempol. Target: lapisan tepung tipis seperti referensi. Resep v6 (garam turun, dikukus dulu, batter tipis) ada di log 15 Okt. Porsi 5 pcs.",
